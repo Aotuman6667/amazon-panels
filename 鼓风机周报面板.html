@@ -87,7 +87,7 @@ tr:nth-child(even) td{background:#f5f7fb;}
 <div class="cards" id="kpis"></div>
 
 <div id="wk4cmp" style="margin:0 0 16px"></div>
-<div style="text-align:right;font-size:11px;color:#999;margin:-4px 0 6px">面板版本 <b id="pane-ver">v36.4</b> · 构建 2026-12-02 · 若看到旧内容请 Ctrl+Shift+R 强刷</div>
+<div style="text-align:right;font-size:11px;color:#999;margin:-4px 0 6px">面板版本 <b id="pane-ver">v36.4</b> · 构建 2026-12-03 · 若看到旧内容请 Ctrl+Shift+R 强刷</div>
 <div class="concl" id="concl"></div>
 <div class="panel"><h3>❓ 本周重点问题（W48）</h3><div id="qweek" class="diag" style="background:#fff7f0;border:1px solid #f0d0b0"></div></div>
 
@@ -1326,83 +1326,9 @@ $('concl').innerHTML=conclHtml;
  const _jptbl=function(){ var B=D.bundle2seg||{}; return _btbl(B.jp||D.jpDrop||{}, '日系', '#1F4E79'); };
  const _ustbl=function(){ var B=D.bundle2seg||{}; return _btbl(B.us||{}, '美系', '#7030A0'); };
 
- // ===== 老品退款治理 · 两月对比（改善/恶化）=====
- const _r2tbl=function(){
-  var R=D.refund2m||{};
-  var ALL=R.all||[], W=R.worse||[], Bt=R.better||[];
-  if(!ALL.length) return '';
-  var _fmt2=function(s){ return String(s||'—').replace('~',' ~ '); };
-  var _nd2=function(s){ var p=String(s||'').split('~'); if(p.length<2) return '';
-    var a=new Date(p[0]+'T00:00:00'), b=new Date(p[1]+'T00:00:00');
-    var n=Math.round((b-a)/86400000)+1; return isNaN(n)?'':('（'+n+' 天）'); };
-  var rA=(R.rA||0)*100, rB=(R.rB||0)*100, dpp=rB-rA;
-  var h='<div style="margin:16px 0 8px;padding:12px 15px;background:#fff5f5;border-left:4px solid #C00000;border-radius:6px">';
-  h+='<b style="color:#C00000;font-size:12.5px">🔴 老品退款治理 · 两月对比（改善 / 恶化）</b>';
-  h+='<div style="margin:6px 0 9px;font-size:10.4px;color:#555;line-height:1.85">';
-  h+='<b>段A</b> <b style="color:#C00000">'+_fmt2(R.segA)+'</b>'+_nd2(R.segA)
-    +'　→　<b>段B</b> <b style="color:#C00000">'+_fmt2(R.segB)+'</b>'+_nd2(R.segB)+'<br>';
-  h+='口径：<b>退款率 = 退款数量 ÷ 出库销量</b>（损益明细口径，非运营明细口径）｜只统计<b>老品</b>｜'
-    +'两段任一&#8203;段出库量 ≥'+(R.min_q||5)+' 件才纳入（排除小样本）｜改善/恶化阈值 = ±'+(R.th_pp||3)+'pp';
-  h+='</div>';
-
-  // 总盘
-  h+='<div style="padding:10px 12px;background:#fff;border:1px solid #f0c9c9;border-radius:5px;margin-bottom:10px;line-height:1.95;font-size:11.2px">';
-  h+='<b>整体：</b>参与 '+R.n+' 个老品 SKU，出库 '+(R.totQA||0).toFixed(0)+' → '+(R.totQB||0).toFixed(0)+' 件；'
-    +'退款率 <b>'+rA.toFixed(2)+'% → <span style="color:#C00000">'+rB.toFixed(2)+'%</span></b>'
-    +'（<b style="color:'+(dpp>0?'#C00000':'#00A650')+'">'+(dpp>0?'+':'')+dpp.toFixed(2)+'pp</b>）<br>';
-  h+='<b style="color:#C00000">恶化 '+W.length+' 个</b>　|　<b style="color:#00A650">改善 '+Bt.length+' 个</b>　|　基本持平 '+(R.flat||[]).length+' 个';
-  h+='</div>';
-
-  var _mk=function(list, isWorse){
-    var arr=(list||[]).slice().sort(function(a,b){ return isWorse ? (b.dpp-a.dpp) : (a.dpp-b.dpp); }).slice(0,12);
-    var t='<table style="margin:6px 0;font-size:10.2px;line-height:1.7">'
-      +'<tr><th style="text-align:left">ASIN</th><th style="text-align:left">编码</th>'
-      +'<th>段A出库</th><th>段B出库</th><th>A退款率</th><th>B退款率</th><th>变化</th><th>B退款数</th></tr>';
-    arr.forEach(function(x){
-      var c=isWorse?'#C00000':'#00A650';
-      t+='<tr>'
-        +'<td style="text-align:left"><b>'+x.asin+'</b></td>'
-        +'<td style="text-align:left">'+x.code+'</td>'
-        +'<td style="text-align:center">'+(x.qa||0)+'</td>'
-        +'<td style="text-align:center">'+(x.qb||0)+'</td>'
-        +'<td style="text-align:center">'+(x.rA!=null?(x.rA*100).toFixed(1)+'%':'-')+'</td>'
-        +'<td style="text-align:center;font-weight:700;color:'+c+'">'+(x.rB!=null?(x.rB*100).toFixed(1)+'%':'-')+'</td>'
-        +'<td style="text-align:center;font-weight:700;color:'+c+'">'+(x.dpp>0?'+':'')+x.dpp.toFixed(1)+'pp</td>'
-        +'<td style="text-align:center">'+(x.rfb||0)+'</td>'
-        +'</tr>';
-    });
-    return t+'</table>';
-  };
-
-  if(W.length){
-    h+='<b style="color:#C00000;font-size:11.4px">▼ 恶化 TOP12（退款率上升最多）</b>';
-    h+=_mk(W, true);
-  }
-  if(Bt.length){
-    h+='<b style="color:#00A650;font-size:11.4px;display:block;margin-top:10px">▲ 改善 TOP12（退款率下降最多）</b>';
-    h+=_mk(Bt, false);
-  }
-
-  // 结论
-  h+='<div style="padding:9px 12px;background:#fff8e6;border-left:3px solid #E0A800;border-radius:5px;font-size:11px;line-height:1.95;margin-top:10px">';
-  h+='<b>结论：</b>老品退款率两月整体 '+(dpp>0?'<b style="color:#C00000">恶化 '+dpp.toFixed(2)+'pp</b>':'<b style="color:#00A650">改善 '+Math.abs(dpp).toFixed(2)+'pp</b>')
-    +'（'+rA.toFixed(2)+'% → '+rB.toFixed(2)+'%），恶化 '+W.length+' 个 / 改善 '+Bt.length+' 个。';
-  if(W.length){
-    var w0=(W.slice().sort(function(a,b){return b.dpp-a.dpp;})[0]||{});
-    var big=W.slice().sort(function(a,b){return (b.qb||0)-(a.qb||0);})[0]||{};
-    h+='<br><b>最刺眼：</b>'+w0.asin+'（'+w0.code+'）从 '+(w0.rA*100).toFixed(1)+'% 升到 <b style="color:#C00000">'+(w0.rB*100).toFixed(1)+'%</b>（+'+w0.dpp.toFixed(1)+'pp）；';
-    h+='<b>量最大的是 '+big.asin+'</b>（'+big.code+'，段B 出库 '+(big.qb||0)+' 件、退 '+(big.rfb||0)+' 件，退款率 '+(big.rB*100).toFixed(1)+'%）——量大款每升 1pp 都是真金白银。';
-  }
-  h+='<br><b>建议：</b>① 恶化且量大的款（段B 出库 ≥10 件）优先查退因，别让小样本噪声占预算；'
-    +'② 改善款（尤其段A 高退款现在降下来的）把治理动作标准化复制到同 OE 的其他款；'
-    +'③ 退款率仍 >20% 的款，广告预算按退款系数打折（>20% 打 3 折）。';
-  h+='</div>';
-  h+='</div>';
-  return h;
- };
  const nq2=(function(){
   // Q2 广告对比段已按用户要求删除，本段只保留捆绑变体组（日系+美系）两段对比子表
-  return _jptbl()+_ustbl()+_r2tbl();
+  return _jptbl()+_ustbl();
  })();
 
  // ---------- Q3 老品高滞销 / 新品高库销比 ----------
