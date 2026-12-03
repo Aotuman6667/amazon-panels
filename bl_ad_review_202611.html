@@ -49,13 +49,11 @@ ul{margin:4px 0 4px 20px;font-size:12.5px}li{margin:3px 0}
     <div class="card"><div class="k">ROAS</div><div class="v">8.02</div><div class="d"><span class="good">+0.86</span> vs 10月（7.16）</div></div>
     <div class="card"><div class="k">广告销售/总销量</div><div class="v">48.6%</div><div class="d">365单/总销量1,315（10月 464/1,712=27.1%）</div></div>
   </div>
-  <h3>三个关键判断</h3>
-  <div class="j1"><b>① 效率指标全面改善，但规模掉了23%——这是"砍出来的ACOS"。</b>花费-31.3%、广告销售-23.0%、ACOS 13.96%→12.47%、ROAS 7.16→8.02、CPC -17%。表面上"花得更省"，但<b>边际ROAS=5.27</b>（省下的$837花费对应少了$4,413广告销售）——省广告费省对了，<b>砍到了不该砍的地方</b>（见第3、6节：8条ACOS≤25%的活动被误杀、3个高效款销售-53%~-67%）。</div>
-  <div class="j1"><b>② 最大的结构变化：车型词被砍44%，而它恰恰在恶化。</b>车型词花费$828→$465（-44%）、活动数46→25，ACOS 14.9%→<b>17.6%</b>——花费砍了、效率反而变差，说明<b>"留下来的车型词是差的那批，好的被一起砍了"</b>。同期年份大词ACOS改善（15.3%→14.5%）、OE号改善（10.9%→8.3%）、紧密匹配改善（17.1%→9.1%）。<b>11月的钱更集中、更"便宜"（CPC-17%），但没有更"准"。</b></div>
-  <div class="j1"><b>③ 三个"操盘手惯性错误"在11月全部重演。</b>①高效款回补建议未执行（PRF7R销售-67%、HZXHWS-53%）；②继续给恶化款加钱（04300花费$105→$136、ACOS 14%→31%）；③新增118条活动合计仅$174（平均$1.47/条）——<b>预算碎片化，435个活动天天撞预算线</b>。这三条是10月复盘已经点过的问题，<b>说明缺的不是分析，是执行闭环。</b></div>
-</div>
-
-<!-- ========== 1. 总览漏斗 ========== -->
+  <h3>三个关键判断（按严重程度排序）</h3>
+  <div class="j1"><b>① 核心问题：出价虚高，无效流量在结构性变多。</b>手动-广泛(BR)是全场唯一<b>CPC上涨</b>的类型（$1.12→$1.27，+13%），而它占了65%的花费、ACOS最差（15.9%）。单活动抽查：B0D8J3HXQ5（04300）的 <b>2019 k900 blower motor——bid $0.70、default_bid $0.50、实际CPC $1.63（出价的2.3倍）</b>，动态竞价"提高和降低"+广告位加价叠加把冷门词推到了热门词的价格。全店<b>412个活动日预算都是$8</b>（统一模板），出价、预算、加价三层都"一刀切"。</div>
+  <div class="j1"><b>② 冷门车型在持续烧钱：66个词 / $270.60 / 占11月花费14.7%，全部0单。</b>CPC $1.24-1.72（是整体$0.71的1.7-2.4倍），车型全是停产/小众车系（K900/G90/Entourage/Stinger/Forte Koup/Veracruz/Mariner/Park Avenue/Tribeca/Venue/G5/Ion）。而且分两种浪费：<b>IS 100%+0单</b>（买到TOP位转化不了，该查listing而不是加钱）、<b>IS&lt;10%+CPC高</b>（钱花在低质量位置，该直接否词/降bid）。这类词只要活动还在跑，每个月都会再烧一遍。</div>
+  <div class="j1"><b>③ 预算结构反着来：效率最差的手动拿72%，效率最好的自动只拿21%且被砍最多。</b>手动ACOS 15.0%/CPC$1.21 vs 自动ACOS 8.9%/CPC$0.77——自动每$1产出$11.2，手动只有$6.7。11月调整方向却是"砍自动28%~57%（LS -57%、CL -50%、MIXS -28%），手动只砍32%"——<b>这解释了为什么ACOS改善有限、销售却掉23%</b>：砍掉的是高效流量，留下的是低效流量。</div>
+<!-- ========== 1. 总览漏斗<!-- ========== 1. 总览漏斗 ========== -->
 <div class="panel">
   <h2>1 · 月度总览漏斗（10月 → 11月）</h2>
   <table>
@@ -77,50 +75,77 @@ ul{margin:4px 0 4px 20px;font-size:12.5px}li{margin:3px 0}
 
 <!-- ========== 2. 结构诊断 ========== -->
 <div class="panel">
-  <h2>2 · 结构诊断（钱花在哪、效率如何）</h2>
-  <h3>2.1 SP vs SD</h3>
+  <h2>2 · 广告类型结构（六分法，主管视角）</h2>
+  <div class="tip">按活动命名规则拆分：<b>手动-广泛(BR)</b>=SP-KW-BR；<b>手动-MIXS</b>=SP-KW-MIXS（混合匹配）；<b>手动-词组(PH)</b>=SP-KW-PH；<b>自动-MIXS / 自动-LS / 自动-CL</b>=SP-Auto-* 三类自动（MIXS=混合自动、LS=宽泛/类目自动、CL=关联自动）；SD=SD-KAX类目。全部从活动名解析，与后台命名一致。</div>
+  <h3>2.1 手动 vs 自动 vs SD（11月，这是最该先看的一张表）</h3>
   <table>
-    <tr><th>类型</th><th>10月花费</th><th>11月花费</th><th>Δ</th><th>10月ACOS</th><th>11月ACOS</th><th>说明</th></tr>
-    <tr><td>SP</td><td>$2,550.98</td><td>$1,710.79</td><td class="bad">-32.9%</td><td>13.68%</td><td>12.46%</td><td class="l">主体，效率改善</td></tr>
-    <tr><td>SD</td><td>$125.80</td><td>$128.92</td><td class="good">+2.5%</td><td>19.30%</td><td>12.71%</td><td class="l">唯一逆势加码（李悦榕类目SD），效率大幅改善</td></tr>
+    <tr><th>类型</th><th>11月花费</th><th>花费占比</th><th>销售</th><th>ACOS</th><th>CPC</th><th>CVR</th><th>活动数</th><th>判断</th></tr>
+    <tr><td class="l"><b>手动关键词（合计）</b></td><td>$1,326</td><td class="bad">72.1%</td><td>$8,866</td><td class="bad">15.0%</td><td class="bad">$1.21</td><td>20.6%</td><td>239</td><td class="l"><b>钱最多、效率最差、CPC最贵</b></td></tr>
+    <tr><td class="l"><b>自动（合计）</b></td><td>$385</td><td>20.9%</td><td>$4,308</td><td class="good">8.9%</td><td class="good">$0.77</td><td class="good">22.8%</td><td>210</td><td class="l"><b>效率是手动的1.7倍，但只拿21%预算</b></td></tr>
+    <tr><td class="l">SD（类目）</td><td>$129</td><td>7.0%</td><td>$1,583</td><td class="good">8.2%</td><td class="good">$0.13</td><td>2.5%</td><td>1</td><td class="l">CPC极低、ACOS好（CVR低是SD特性）</td></tr>
   </table>
-  <h3>2.2 新品 vs 老品</h3>
+  <div class="errbox"><b>核心结构问题：预算压在效率最差的手动上。</b>手动ACOS 15.0%、CPC $1.21；自动ACOS 8.9%、CPC $0.77——<b>手动每花$1产出$6.7，自动每花$1产出$11.2</b>。而11月的调整方向恰恰相反：自动三类被砍28%~57%，手动只砍32%（且手动内部还在给BR砍/给MIXS加）。</div>
+  <h3>2.2 六类型详表（10月→11月）</h3>
   <table>
-    <tr><th>组别</th><th>10月花费/销售/ACOS</th><th>11月花费/销售/ACOS</th><th>活动数</th><th>判断</th></tr>
-    <tr><td>新品（2608/2609组合）</td><td>$1,443 / $9,812 / 14.7%</td><td>$1,059 / $8,563 / <span class="good">12.4%</span></td><td>302→304</td><td class="l">效率改善；花费占比54%→58%</td></tr>
-    <tr><td>老品</td><td>$1,234 / $9,359 / 13.2%</td><td>$781 / $6,194 / 12.6%</td><td>148→146</td><td class="l">花费-37%（老品砍得最狠）</td></tr>
+    <tr><th>类型</th><th>10月花费</th><th>11月花费</th><th>Δ花费</th><th>10月CPC</th><th>11月CPC</th><th>10月ACOS</th><th>11月ACOS</th><th>10月CVR</th><th>11月CVR</th><th>11月活动</th></tr>
+    <tr><td class="l"><b>手动-广泛(BR)</b></td><td>$1,762</td><td>$1,193</td><td>-32%</td><td>$1.12</td><td class="bad"><b>$1.27</b></td><td>15.1%</td><td class="bad">15.9%</td><td>19.4%</td><td>20.7%</td><td>109</td></tr>
+    <tr><td class="l">手动-MIXS</td><td>$85</td><td>$122</td><td class="good">+43%</td><td>$0.86</td><td>$0.93</td><td>11.0%</td><td class="good">9.4%</td><td>21.2%</td><td>22.1%</td><td>104</td></tr>
+    <tr><td class="l">手动-词组(PH)</td><td>—</td><td>$11</td><td>新增</td><td>—</td><td>$1.05</td><td>—</td><td>14.6%</td><td>—</td><td>9.1%</td><td>26</td></tr>
+    <tr><td class="l">自动-MIXS</td><td>$288</td><td>$207</td><td class="bad">-28%</td><td>$0.86</td><td class="good">$0.80</td><td>14.7%</td><td class="good">10.1%</td><td>15.3%</td><td class="good">20.9%</td><td>128</td></tr>
+    <tr><td class="l">自动-LS</td><td>$269</td><td>$116</td><td class="bad">-57%</td><td>$0.70</td><td>$0.73</td><td>12.9%</td><td class="good">8.7%</td><td>13.8%</td><td class="good">22.0%</td><td>57</td></tr>
+    <tr><td class="l">自动-CL</td><td>$124</td><td>$62</td><td class="bad">-50%</td><td>$0.88</td><td class="good">$0.75</td><td>11.9%</td><td class="good"><b>6.6%</b></td><td>19.1%</td><td class="good">30.1%</td><td>25</td></tr>
+    <tr><td class="l">SD</td><td>$126</td><td>$129</td><td>+3%</td><td>$0.22</td><td class="good">$0.13</td><td>8.1%</td><td>8.2%</td><td>5.4%</td><td>2.5%</td><td>1</td></tr>
   </table>
-  <div class="tip"><b>注意：</b>新品广告ACOS 12.4%并不差——<b>新品毛利崩（5.1%）的原因不在广告，在售价与成本</b>（详见11月经营复盘）。但新品广告费占58%，在毛利5%的产品上投12.4%的广告，<b>每一单广告单都是薄利甚至负利</b>——应设"新品广告ACOS上限≤10%"或按毛利倒推。</div>
-  <h3>2.3 词类型（主管视角核心：哪种词在赚钱）</h3>
+  <div class="warnbox"><b>读这张表的三个结论：</b>①<b>手动-广泛BR是唯一CPC上涨的类型</b>（$1.12→$1.27，+13%）且ACOS恶化（15.1%→15.9%）——<b>其他所有类型CPC都在降或持平</b>，说明BR的竞价/加价设置有问题，不是市场问题；②<b>自动三类效率全部大改善</b>（10.1%/8.7%/6.6%），CVR 20.9%~30.1%——自动广告的流量质量被低估了；③<b>手动-MIXS是唯一加码且效率改善的手动类型</b>（OE号/鼓大词方向），证明"手动不是不能做，是要做对方向"。</div>
+  <h3>2.3 手动-广泛BR 内部拆解（问题最集中的地方）</h3>
   <table>
-    <tr><th>词类型</th><th>10月花费</th><th>11月花费</th><th>Δ花费</th><th>10月ACOS</th><th>11月ACOS</th><th>10月活动</th><th>11月活动</th><th>判断</th></tr>
-    <tr><td class="l">年份大词</td><td>$906.6</td><td>$699.6</td><td>-22.8%</td><td>15.3%</td><td class="good">14.5%</td><td>90</td><td>76</td><td class="l">主力+改善</td></tr>
-    <tr><td class="l">车型词</td><td>$827.8</td><td>$464.8</td><td class="bad">-43.9%</td><td>14.9%</td><td class="bad">17.6%</td><td>46</td><td>25</td><td class="l"><b>砍最狠+效率恶化</b></td></tr>
-    <tr><td class="l">其他（无关键词标识）</td><td>$569.7</td><td>$347.1</td><td>-39.1%</td><td>11.5%</td><td class="good">8.8%</td><td>134</td><td>117</td><td class="l">效率最优</td></tr>
-    <tr><td class="l">紧密匹配（MIX自动）</td><td>$116.6</td><td>$100.7</td><td>-13.6%</td><td>17.1%</td><td class="good">9.1%</td><td>70</td><td>77</td><td class="l">大幅改善（+7活动）</td></tr>
-    <tr><td class="l">宽泛</td><td>$151.1</td><td>$68.8</td><td class="bad">-54.5%</td><td>16.5%</td><td>15.1%</td><td>49</td><td>48</td><td class="l">砍半</td></tr>
-    <tr><td class="l">鼓OE号</td><td>$54.7</td><td>$67.5</td><td class="good">+23.4%</td><td>10.9%</td><td class="good">8.3%</td><td>28</td><td>40</td><td class="l"><b>唯一明显加码+效率最优</b></td></tr>
-    <tr><td class="l">鼓大词</td><td>$30.3</td><td>$54.0</td><td class="good">+78.2%</td><td>11.3%</td><td>11.3%</td><td>30</td><td>64</td><td class="l">加码（活动翻倍、花费仍小）</td></tr>
-    <tr><td class="l">MIXS（自动）</td><td>$20.0</td><td>$37.2</td><td class="good">+86.0%</td><td>5.6%</td><td>7.7%</td><td>3</td><td>3</td><td class="l">最赚（ACOS<8%）但盘子太小</td></tr>
+    <tr><th>BR内部分类</th><th>11月花费</th><th>销售</th><th>CPC</th><th>ACOS</th><th>活动数</th><th>判断</th></tr>
+    <tr><td class="l">车型词</td><td>$463</td><td>$2,637</td><td class="bad">$1.32</td><td class="bad">17.6%</td><td>22</td><td class="l"><b>最差组合：CPC最贵+ACOS最高</b></td></tr>
+    <tr><td class="l">年份大词</td><td>$700</td><td>$4,816</td><td>$1.24</td><td>14.5%</td><td>76</td><td class="l">占比最大，CPC也偏高</td></tr>
+    <tr><td class="l">无标识/其他</td><td>$30</td><td>$38</td><td>$1.05</td><td class="bad">79.4%</td><td>11</td><td class="l">11个活动$30花费几乎打水漂</td></tr>
   </table>
-  <div class="warnbox"><b>结构结论：</b>①<b>车型词被砍44%且ACOS恶化</b>——这是最该反思的一条：车型词是汽配最精准的流量（"2015 Ford Fusion blower motor"），砍掉46→25个活动后剩下的效率更差，说明<b>批量砍活动时按"花费排序"而非"ACOS排序"</b>；②<b>OE号/鼓大词/MIXS是唯三加码且效率好的方向</b>（OE号ACOS 8.3%、MIXS 7.7%），但盘子都太小（合计$159/月）——<b>12月应把这三类作为扩量主战场</b>；③"其他"（无关键词标识）效率最优（8.8%）——多为自动/商品投放，说明<b>自动广告的性价比被低估</b>。</div>
-  <h3>2.4 CPC 分桶</h3>
+  <div class="tip"><b>车型词-广泛匹配（BR×车型词）是全场最差的组合</b>：CPC $1.32（比自动贵71%）、ACOS 17.6%（比自动差8.7pp）。广泛匹配跑车型词=让Amazon自由扩词，扩出来的多是<b>不相关车型</b>——这正是"无效流量"的来源。</div>
+  <h3>2.4 CPC 与出价诊断（本月核心问题）</h3>
   <table>
     <tr><th>CPC区间</th><th>10月花费/销售</th><th>11月花费/销售</th><th>10月ACOS</th><th>11月ACOS</th><th>判断</th></tr>
-    <tr><td>&lt;$0.5</td><td>$155 / $1,916</td><td>$154 / $2,092</td><td>8.1%</td><td class="good">7.4%</td><td class="l">最赚，但盘子小</td></tr>
+    <tr><td>&lt;$0.5</td><td>$155 / $1,916</td><td>$154 / $2,092</td><td>8.1%</td><td class="good">7.4%</td><td class="l">最赚，占比仅8%</td></tr>
     <tr><td>$0.5-1</td><td>$736 / $5,600</td><td>$361 / $3,591</td><td>13.1%</td><td class="good">10.1%</td><td class="l">砍半、效率改善</td></tr>
     <tr><td>$1-1.5</td><td>$1,762 / $11,443</td><td>$1,250 / $8,462</td><td>15.4%</td><td>14.8%</td><td class="l">主力（占花费68%）</td></tr>
     <tr><td>$1.5-2</td><td>$24 / $211</td><td>$75 / $613</td><td>11.4%</td><td>12.2%</td><td class="l">加钱（规模很小）</td></tr>
   </table>
-  <div class="tip"><b>看点在"低价流量"：</b>CPC&lt;$0.5的桶ACOS仅7.4%（10月8.1%），是全场最赚的流量——但11月花费只占8%。<b>建议：12月把低价流量的预算占比从8%提到15%（自动/宽泛/低价词挖掘）。</b></div>
-  <h3>2.5 竞价策略与预算</h3>
+  <div class="errbox"><b>CPC诊断结论（用户判断正确）：</b><br>
+  ①<b>高价流量的ACOS是低价流量的2倍</b>：CPC&gt;$1的流量ACOS 14.8%~15%+，CPC&lt;$0.5的ACOS 7.4%——多花的钱没有换来更好的转化；<br>
+  ②<b>CPC定价"一刀切"</b>：全店412个活动日预算都是$8（93%花费来自$8/天活动），批量工具生成的活动用<b>统一出价+统一预算</b>，冷门词和热门词一个价；<br>
+  ③<b>出价 vs 实际扣费（bid vs CPC）</b>：单活动抽查明细——例 B0D8J3HXQ5（04300）的 <b>2019 k900 blower motor：bid $0.70、default_bid $0.50、实际CPC $1.63</b>——<b>实际扣费是出价的2.3倍</b>（动态竞价"提高和降低"+广告位加价叠加），冷门词付了热门词的钱；<br>
+  ④<b>TOP位展示份额（IS）两极</b>：有的词IS 100%（如2020 yukon、2005 accent——已买到TOP位仍0单），有的词IS 0.1%~2%（如2011 mariner 0.1%、2023 venue 0.4%、2019 k900 2.1%——<b>钱花了连TOP位都上不去</b>）——同一套出价策略，两类词两种浪费。</div>
+  <h3>2.5 冷门车型无效流量（11月，66个词 / $270.60 / 占总花费14.7%）</h3>
+  <table>
+    <tr><th>车型词</th><th>花费</th><th>CPC</th><th>点击</th><th>TOP位IS</th><th>订单</th><th>浪费类型</th></tr>
+    <tr><td class="l">2019 k900 blower motor</td><td>$11.43</td><td class="bad">$1.63</td><td>7</td><td class="bad">2.1%</td><td>0</td><td class="l">买了位置外的流量</td></tr>
+    <tr><td class="l">2022 g90 blower motor</td><td>$11.12</td><td class="bad">$1.59</td><td>7</td><td>50.0%</td><td>0</td><td class="l">有位置无转化</td></tr>
+    <tr><td class="l">2008 entourage blower motor</td><td>$9.69</td><td class="bad">$1.62</td><td>6</td><td>33.3%</td><td>0</td><td class="l">有位置无转化</td></tr>
+    <tr><td class="l">2018 sportage blower motor</td><td>$8.82</td><td>$1.26</td><td>7</td><td>50.0%</td><td>0</td><td class="l">有位置无转化</td></tr>
+    <tr><td class="l">2020 yukon blower motor</td><td>$7.78</td><td>$1.30</td><td>6</td><td class="bad">100%</td><td>0</td><td class="l"><b>买满TOP位仍0单</b></td></tr>
+    <tr><td class="l">2011 santa fe blower motor</td><td>$7.66</td><td>$1.28</td><td>6</td><td>62.5%</td><td>0</td><td class="l">有位置无转化</td></tr>
+    <tr><td class="l">2023 ridgeline blower motor</td><td>$7.44</td><td>$1.24</td><td>6</td><td class="bad">0.5%</td><td>0</td><td class="l">买了位置外的流量</td></tr>
+    <tr><td class="l">2020 stinger blower motor</td><td>$6.88</td><td class="bad">$1.72</td><td>4</td><td>40.0%</td><td>0</td><td class="l"><b>CPC最高</b></td></tr>
+    <tr><td class="l">2014 forte koup blower motor</td><td>$6.74</td><td class="bad">$1.69</td><td>4</td><td>10.5%</td><td>0</td><td class="l">位置差+无转化</td></tr>
+    <tr><td class="l">2009 veracruz blower motor</td><td>$6.46</td><td class="bad">$1.62</td><td>4</td><td class="bad">0.9%</td><td>0</td><td class="l">买了位置外的流量</td></tr>
+    <tr><td class="l">2011 mariner blower motor</td><td>$6.08</td><td class="bad">$1.52</td><td>4</td><td class="bad">0.1%</td><td>0</td><td class="l">买了位置外的流量</td></tr>
+    <tr><td class="l">2005 accent blower motor</td><td>$6.00</td><td class="bad">$1.50</td><td>4</td><td class="bad">100%</td><td>0</td><td class="l"><b>买满TOP位仍0单</b></td></tr>
+    <tr><td class="l">2004 park avenue blower motor</td><td>$5.73</td><td>$1.43</td><td>4</td><td>33.3%</td><td>0</td><td class="l">有位置无转化</td></tr>
+    <tr><td class="l">2009 tribeca blower motor</td><td>$5.02</td><td class="bad">$1.67</td><td>3</td><td>6.2%</td><td>0</td><td class="l">位置差+无转化</td></tr>
+    <tr><td class="l">…另52个词</td><td>$164</td><td>$1.2-1.7</td><td>—</td><td>—</td><td>0</td><td class="l">同一模式</td></tr>
+  </table>
+  <div class="errbox"><b>冷门车型=结构性无效花费，不是偶发。</b>66个词合计<b>$270.60（占11月花费14.7%）</b>，CPC $1.24-1.72（是整体$0.71的1.7-2.4倍），全部0单。这些车型的共同点：<b>停产/小众车系</b>（K900旗舰、G90、Entourage MPV、Stinger、Forte Koup双门、Veracruz停产SUV、Mariner水星、Park Avenue老别克、Tribeca斯巴鲁停产、Venue小型车、G5庞蒂亚克、Ion土星）。<b>两类浪费：</b>①<b>IS 100%+0单</b>=钱足够买到TOP位但产品转化不了（价格/listing/退款率）——应查listing而非加钱；②<b>IS&lt;10%+CPC&gt;1.2</b>=出价不足以拿TOP位，钱花在商品页/其余位置的低质量点击——应<b>直接否词或降bid到$0.3以下</b>，不必硬抢。</div>
+  <h3>2.6 竞价策略与预算</h3>
   <table>
     <tr><th>策略</th><th>10月花费/销售/ACOS</th><th>11月花费/销售/ACOS</th><th>说明</th></tr>
     <tr><td class="l">动态竞价-只降低</td><td>$1,869 / $12,740 / 14.7%</td><td>$1,284 / $8,899 / 14.4%</td><td class="l">主力（205个活动）</td></tr>
     <tr><td class="l">动态竞价-提高和降低</td><td>$649 / $4,580 / 14.2%</td><td>$401 / $4,002 / <span class="good">10.0%</span></td><td class="l">11月效率明显更好</td></tr>
     <tr><td class="l">固定竞价</td><td>$32 / $293 / 10.9%</td><td>$26 / $273 / 9.5%</td><td class="l">效率最好但几乎没用</td></tr>
   </table>
-  <div class="warnbox"><b>预算撞线（avg_over_budget_time）：</b>10月 <b>448个活动</b>（花费$2,495，占93%）→11月 <b>435个活动</b>（$1,685，占92%）——<b>几乎全部活动每天花光预算就停</b>。这意味着：①"降低花费"里很大一部分不是主动砍，而是<b>预算设太小、提前停跑</b>；②高效款（ACOS&lt;10%）也撞线，等于<b>每天用最好的词把预算烧完就下班</b>——12月应给ACOS&lt;12%的活动预算+50%。</div>
+  <div class="warnbox"><b>预算撞线：</b>10月 <b>448个活动</b>（花费$2,495，占93%）→11月 <b>435个活动</b>（$1,685，占92%）——<b>几乎全部活动每天花光预算就停</b>；而<b>412个活动的日预算是$8</b>（占11月花费$1,720的93%）——<b>一刀切$8/天</b>是批量建活动的默认值，没有按效率分层。<b>含义：</b>①"花费下降"里有很大一部分是"预算太小提前停跑"，不是主动优化；②高效活动（ACOS&lt;10%）也被$8封顶，等于每天用最好的词烧完$8就下班。</div>
 </div>
 
 <!-- ========== 3. 花费进出 ========== -->
@@ -305,14 +330,15 @@ ul{margin:4px 0 4px 20px;font-size:12.5px}li{margin:3px 0}
 
 <!-- ========== 9. 错误教训 ========== -->
 <div class="panel">
-  <h2>9 · 错误教训（本月5条）</h2>
+  <h2>9 · 错误教训（本月6条，按金额排序）</h2>
   <div class="errbox">
   <ol>
-    <li><b>一刀切砍预算，砍到了高效款。</b>花费-31.3%换ACOS-1.49pp，但广告销售-23%、总销售-24.5%——<b>边际ROAS 5.27，省$1广告费损失$5.27广告销售</b>；且三款ACOS 7-10%的高效款被砍后销售-51%。<b>正确做法：只砍"花费&gt;$10且ACOS&gt;30%或0单"，ACOS&lt;15%的一律保量甚至加码。</b></li>
-    <li><b>停投清单误杀8条ACOS≤25%的活动。</b>含ACOS 11%的B0H6PMJJX2（$13.38/4单）。<b>正确做法：停投前先按ACOS排序，25%以下进"观察"不进"停投"；停投清单必须人工过一遍。</b></li>
-    <li><b>车型词被按"花费排序"批量砍44%，砍完效率反降（14.9%→17.6%）。</b>车型词是汽配最精准流量，砍掉的是"花钱多的"而非"效率差的"。<b>正确做法：砍活动按ACOS/ROAS排序，不按花费排序；高花费高ACOS的先降竞价（-20%）测试，不直接停。</b></li>
-    <li><b>给主力恶化款加钱（04300 $105→$136、ACOS 14%→31%）。</b>"主力款必须保曝光"的执念=用广告买排名。<b>正确做法：主力款ACOS&gt;25%时先查"是不是自然排名掉了/价格没优势"，广告端降竞价+加否词，而不是加预算。</b></li>
-    <li><b>执行闭环缺失：10月3条建议（高效款回补/负毛利SKU/退款治理）11月无一闭环，且新增118条碎片化活动。</b><b>正确做法：复盘动作表必须带"执行人/执行日/执行确认"，下次复盘第一节先核对上月动作执行率——执行率&lt;70%时复盘本身要被打回。</b></li>
+    <li><b>出价虚高（第一问题）：批量活动统一出价+动态竞价"提高和降低"+广告位加价叠加，冷门词实际CPC达到出价的2.3倍。</b>证据：K900词 bid $0.70 → 实际CPC $1.63；手动BR整体CPC $1.27（唯一上涨的类型）、ACOS 15.9%；全店412个活动日预算统一$8。<b>正确做法：①批量活动按词分层出价（热门词$0.8-1.2、冷门词$0.25-0.4），不搞$0.70一刀切；②"提高和降低"只留给已验证的高转化活动，冷门车型词一律"只降低"或固定竞价；③冷门词广告位加价=0。</b></li>
+    <li><b>冷门车型持续烧钱：66个词/$270.6/占花费14.7%/全部0单，且分两类浪费（IS 100%买满TOP位仍0单 vs IS&lt;10%钱花在位置外）。</b>这些车系（K900/G90/Entourage/Stinger/Forte Koup/Veracruz/Mariner/Park Avenue/Tribeca/Venue/G5/Ion）保有量极小、停产多年，开高广告=纯烧钱。<b>正确做法：停车系前先用VIO/保有量数据核一遍（保有量&lt;2万台/年的车系直接否词），每月10号固定跑"0单高CPC车型词"清单→否词→台账。</b></li>
+    <li><b>广告类型没有分层管理：六大类型（手动BR/手动MIXS/手动PH/自动MIXS/自动LS/自动CL）没有独立的预算与考核，混在一个池子里看总ACOS。</b>结果：手动BR（ACOS 15.9%）吃掉65%预算，自动CL（ACOS 6.6%/CVR 30.1%）被砍50%。<b>正确做法：按类型设"预算上限+ACOS目标"（如手动BR≤14%、自动CL≤8%），每月按类型复盘加减预算，不按"总花费"一刀切。</b></li>
+    <li><b>砍量砍到高效款：三款ACOS 7-10%的高效款（PRF7R/HZXHWS/LVC687）10月明确建议回补，11月没执行，销售合计-53%。</b><b>正确做法：砍量清单按ACOS排序，高效款进"加预算"名单；复盘动作表带执行人/执行日。</b></li>
+    <li><b>停投清单误杀8条ACOS≤25%的活动（含ACOS 11%的B0H6PMJJX2）。</b><b>正确做法：停投前先按ACOS排序，25%以下进观察、不进停投；清单人工过一遍。</b></li>
+    <li><b>加钱加给恶化款：04300花费$105→$136、ACOS 14%→31%；J1VTZJ $40→$44、ACOS 11%→31%。</b>加钱依据是"款重要"而不是ACOS。<b>正确做法：主力款ACOS&gt;25%先查自然排名/价格/listing，广告端只降bid+加否词，不加预算。</b></li>
   </ol>
   </div>
 </div>
@@ -323,6 +349,9 @@ ul{margin:4px 0 4px 20px;font-size:12.5px}li{margin:3px 0}
   <h3>立即动作（12月）</h3>
   <table>
     <tr><th>优先级</th><th>动作</th><th>依据</th><th>完成标准</th></tr>
+    <tr><td class="bad">P0</td><td class="l"><b>冷门车型否词+降bid</b>：66个0单高CPC车型词→否词（无对应SKU）或bid降至$0.25-0.35（有SKU），广告位加价清零</td><td class="l">$270.6/0单/占14.7%</td><td class="l">12/05前完成；月度"0单高CPC词"台账</td></tr>
+    <tr><td class="bad">P0</td><td class="l"><b>出价分层</b>：手动BR按词类型拆分出价——热门词$0.8-1.2 / 冷门车型词$0.25-0.4 / OE号$0.5-0.7，禁止一刀切$0.70；"提高和降低"只留高转化活动</td><td class="l">BR CPC $1.27唯一上涨、K900 bid0.70/CPC1.63</td><td class="l">12/10前；BR CPC≤$1.05</td></tr>
+    <tr><td class="bad">P0</td><td class="l"><b>类型预算重分配</b>：自动三类（ACOS 6.6-10.1%）预算+50%，手动BR预算-20%，按类型设ACOS上限</td><td class="l">手动72%/15% vs 自动21%/8.9%</td><td class="l">12/10前；自动花费占比→30%</td></tr>
     <tr><td class="bad">P0</td><td class="l">回补三款高效款（PRF7R/HZXHWS/LVC687）竞价至10月水平+10%</td><td class="l">11月销售-51%</td><td class="l">12/07前完成；三款周销售回$150+/周</td></tr>
     <tr><td class="bad">P0</td><td class="l">恢复8条被误杀活动（ACOS≤25%），复投观察2周</td><td class="l">$171.6花费/销售$675.5</td><td class="l">12/07前复投；2周后ACOS≤30%保留</td></tr>
     <tr><td class="bad">P0</td><td class="l">停投11月零单56条（$276），并逐条查搜索词做否词</td><td class="l">占花费15%</td><td class="l">12/05前停投；否词清单≥30条</td></tr>
