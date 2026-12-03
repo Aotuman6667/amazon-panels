@@ -1349,7 +1349,7 @@ $('concl').innerHTML=conclHtml;
   var SC={'日系':'#1F4E79','美系':'#7030A0'};
   var h='<div style="margin:16px 0 8px;padding:12px 15px;background:#fff8e6;border-left:4px solid #E0A800;border-radius:6px">';
   h+='<b style="color:#B45309;font-size:12.5px">📋 鼓风机销量下滑 TOP27（你的核定表 · 含你的竞对判断/调价/操作）</b>';
-  h+='<div style="margin:6px 0 9px;font-size:10.4px;color:#555;line-height:1.85">';
+  h+='<div style="margin:8px 0 12px;font-size:12.5px;color:#444;line-height:2">';
   h+='共 <b>'+A27.length+'</b> 个 ASIN｜按<b>综合得分</b>排序｜等级 A '+A27.filter(function(x){return x.grade==='A';}).length
     +' / B '+A27.filter(function(x){return x.grade==='B';}).length
     +' / C '+A27.filter(function(x){return x.grade==='C';}).length
@@ -1363,63 +1363,63 @@ $('concl').innerHTML=conclHtml;
   var tqa=0,tqb=0,tva=0,tvb=0,tam=0;
   A27.forEach(function(x){tqa+=(x.qa||0);tqb+=(x.qb||0);tva+=(x.va||0);tvb+=(x.vb||0);tam+=(x.dam||0);});
   var dq=tqb-tqa, dvp=tva?((tvb-tva)/tva*100):0;
-  h+='<div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px">';
+  h+='<div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px">';
   [['ASIN 数', A27.length+' 个', '#B45309', '销量下滑 ≥5 件'],
-   ['段A 销量', f0(tqa)+' 件', '#888', '前 30 天'],
+   ['段A 销量', f0(tqa)+' 件', '#666', '前 30 天'],
    ['段B 销量', f0(tqb)+' 件', '#C00000', '后 30 天'],
    ['净下滑', f0(dq)+' 件', '#C00000', (tqa?((dq/tqa)*100).toFixed(1):'-')+'%'],
    ['流量变化', dvp.toFixed(1)+'%', '#C00000', f0(tva)+' → '+f0(tvb)],
    ['销售额变化', '¥'+f0(tam), '#C00000', '两段对比']
   ].forEach(function(c){
-    h+='<div style="flex:1 1 130px;min-width:110px;background:#fff;border:1px solid #e6e6e6;border-left:4px solid '+c[2]+';border-radius:7px;padding:9px 12px">'
-     +'<div style="font-size:11px;color:#666">'+c[0]+'</div>'
-     +'<div style="font-size:17px;font-weight:800;color:'+c[2]+';margin:2px 0">'+c[1]+'</div>'
-     +'<div style="font-size:10px;color:#888">'+c[3]+'</div></div>';
+    h+='<div style="flex:1 1 140px;min-width:120px;background:#fff;border:1px solid #e6e6e6;border-left:4px solid '+c[2]+';border-radius:7px;padding:11px 14px">'
+     +'<div style="font-size:12.5px;color:#555">'+c[0]+'</div>'
+     +'<div style="font-size:21px;font-weight:800;color:'+c[2]+';margin:3px 0">'+c[1]+'</div>'
+     +'<div style="font-size:11.5px;color:#888">'+c[3]+'</div></div>';
   });
   h+='</div>';
 
-  // 明细表
-  h+='<table style="margin:0;font-size:10.2px;line-height:1.65">';
-  h+='<tr><th>#</th><th>等级</th><th>日/美</th><th>得分</th><th style="text-align:left">ASIN</th><th style="text-align:left">商品编码</th><th>新老品</th>'
-   +'<th>段A销量</th><th>段B销量</th><th>销量差</th><th>流量A</th><th>流量B</th><th>流量%</th>'
-   +'<th>销售额差¥</th><th>FBA可用</th><th>在途</th><th>海外仓</th><th>本地仓</th><th>可售天</th>'
-   +'<th>库存状态</th><th>归因</th><th>退款%</th><th>利润率%</th>'
-   +'<th style="text-align:left">你的竞对判断</th><th>你的调价</th><th>你的操作</th><th style="text-align:left">建议动作</th><th style="text-align:left">备注</th></tr>';
+  // 明细表（大字号版 · 精简冗余列）
+  h+='<div style="overflow-x:auto;margin:0 -2px">';
+  h+='<table style="margin:0;font-size:12px;line-height:1.75;min-width:2000px">';
+  h+='<tr style="height:44px"><th style="padding:10px 8px">#</th><th style="padding:10px 8px">等级</th><th style="padding:10px 8px">日/美</th>'
+   +'<th style="text-align:left;padding:10px 10px">ASIN</th><th style="text-align:left;padding:10px 10px">商品编码</th><th style="padding:10px 8px">新老品</th>'
+   +'<th style="padding:10px 8px">段A<br>销量</th><th style="padding:10px 8px">段B<br>销量</th><th style="padding:10px 8px">销量<br>变化</th>'
+   +'<th style="padding:10px 8px">流量<br>A → B</th><th style="padding:10px 8px">流量<br>变化%</th><th style="padding:10px 8px">销售额<br>变化¥</th>'
+   +'<th style="padding:10px 8px">库存<br><span style="font-weight:400;font-size:10px">FBA/在途/海外/本地</span></th>'
+   +'<th style="padding:10px 8px">可售<br>天</th><th style="padding:10px 8px">归因</th>'
+   +'<th style="padding:10px 8px">退款<br>率%</th><th style="padding:10px 8px">利润<br>率%</th>'
+   +'<th style="text-align:left;padding:10px 10px">你的竞对判断</th><th style="padding:10px 8px">你的<br>调价</th><th style="padding:10px 8px">你的<br>操作</th>'
+   +'<th style="text-align:left;padding:10px 10px">建议动作</th><th style="text-align:left;padding:10px 10px">备注</th></tr>';
   A27.forEach(function(x,i){
     var gc=GC[x.grade]||'#666', sc=SC[x.side]||'#666';
     var cf={'断货':'#C00000','无货':'#C00000','流量崩':'#E0A800','流量归零':'#C00000','有货掉量':'#0066CC'}[x.cause]||'#666';
     h+='<tr>'
-      +'<td style="text-align:center">'+(i+1)+'</td>'
-      +'<td style="text-align:center;font-weight:700;color:'+gc+'">'+(x.grade||'-')+'</td>'
-      +'<td style="text-align:center;color:'+sc+'">'+(x.side||'-')+'</td>'
-      +'<td style="text-align:center">'+(x.score!=null?x.score:'-')+'</td>'
-      +'<td style="text-align:left"><b>'+esc(x.asin||'-')+'</b></td>'
-      +'<td style="text-align:left;font-size:9.6px">'+esc(x.sku||'')+'</td>'
-      +'<td style="text-align:center">'+esc(x.nw||'-')+'</td>'
-      +'<td style="text-align:center">'+f0(x.qa)+'</td>'
-      +'<td style="text-align:center">'+f0(x.qb)+'</td>'
-      +'<td style="text-align:center;font-weight:700;color:#C00000">'+f0(x.dq)+'</td>'
-      +'<td style="text-align:center">'+f0(x.va)+'</td>'
-      +'<td style="text-align:center">'+f0(x.vb)+'</td>'
-      +'<td style="text-align:center;color:'+((x.dvp||0)<0?'#C00000':'#00A650')+'">'+(x.dvp!=null?x.dvp+'%':'-')+'</td>'
-      +'<td style="text-align:center;color:#C00000">'+(x.dam!=null?f0(x.dam):'-')+'</td>'
-      +'<td style="text-align:center;font-weight:'+((x.fba||0)>0?700:400)+';color:'+((x.fba||0)>0?'#000':'#C00000')+'">'+f0(x.fba)+'</td>'
-      +'<td style="text-align:center">'+f0(x.fbat)+'</td>'
-      +'<td style="text-align:center">'+f0(x.ovs)+'</td>'
-      +'<td style="text-align:center">'+f0(x.loc)+'</td>'
-      +'<td style="text-align:center'+((x.dd!=null&&x.dd<15)?';color:#C00000;font-weight:700':'')+'">'+(x.dd!=null?x.dd:'-')+'</td>'
-      +'<td style="text-align:center;font-size:9.6px">'+esc(x.stock||'-')+'</td>'
-      +'<td style="text-align:center;font-weight:700;color:'+cf+'">'+esc(x.cause||'-')+'</td>'
-      +'<td style="text-align:center'+((x.rf||0)>20?';color:#C00000;font-weight:700':'')+'">'+(x.rf!=null?x.rf:'-')+'</td>'
-      +'<td style="text-align:center'+((x.gm||0)<10?';color:#C00000':'')+'">'+(x.gm!=null?x.gm:'-')+'</td>'
-      +'<td style="text-align:left;font-size:9.6px;color:#555">'+esc(x.rival||'-')+'</td>'
-      +'<td style="text-align:center;font-size:9.6px">'+esc(x.price||'-')+'</td>'
-      +'<td style="text-align:center;font-size:9.6px">'+esc(x.action||'-')+'</td>'
-      +'<td style="text-align:left;font-size:9.6px"><b>'+esc(x.advice||'-')+'</b></td>'
-      +'<td style="text-align:left;font-size:9.6px;color:#888">'+esc(x.note||'')+'</td>'
+      +'<td style="text-align:center;padding:9px 8px">'+(i+1)+'</td>'
+      +'<td style="text-align:center;font-weight:700;font-size:13px;color:'+gc+';padding:9px 8px">'+(x.grade||'-')+'</td>'
+      +'<td style="text-align:center;color:'+sc+';font-weight:700;padding:9px 8px">'+(x.side||'-')+'</td>'
+      +'<td style="text-align:left;font-weight:700;padding:9px 10px;white-space:nowrap">'+esc(x.asin||'-')+'</td>'
+      +'<td style="text-align:left;padding:9px 10px;white-space:nowrap">'+esc(x.sku||'')+'</td>'
+      +'<td style="text-align:center;padding:9px 8px">'+esc(x.nw||'-')+'</td>'
+      +'<td style="text-align:center;padding:9px 8px">'+f0(x.qa)+'</td>'
+      +'<td style="text-align:center;padding:9px 8px">'+f0(x.qb)+'</td>'
+      +'<td style="text-align:center;font-weight:700;color:#C00000;padding:9px 8px">'+f0(x.dq)+'</td>'
+      +'<td style="text-align:center;white-space:nowrap;padding:9px 8px">'+f0(x.va)+' → '+f0(x.vb)+'</td>'
+      +'<td style="text-align:center;font-weight:700;color:'+((x.dvp||0)<0?'#C00000':'#00A650')+';padding:9px 8px">'+(x.dvp!=null?x.dvp+'%':'-')+'</td>'
+      +'<td style="text-align:center;color:#C00000;padding:9px 8px">'+(x.dam!=null?f0(x.dam):'-')+'</td>'
+      +'<td style="text-align:center;white-space:nowrap;padding:9px 8px;font-size:11.5px">'
+        +'<b style="color:'+((x.fba||0)>0?'#000':'#C00000')+'">'+f0(x.fba)+'</b> / '+f0(x.fbat)+' / '+f0(x.ovs)+' / '+f0(x.loc)+'</td>'
+      +'<td style="text-align:center;padding:9px 8px'+((x.dd!=null&&x.dd<15)?';color:#C00000;font-weight:700':'')+'">'+(x.dd!=null?x.dd:'-')+'</td>'
+      +'<td style="text-align:center;font-weight:700;color:'+cf+';padding:9px 8px">'+esc(x.cause||'-')+'</td>'
+      +'<td style="text-align:center;padding:9px 8px'+((x.rf||0)>20?';color:#C00000;font-weight:700':'')+'">'+(x.rf!=null?x.rf:'-')+'</td>'
+      +'<td style="text-align:center;padding:9px 8px'+((x.gm||0)<10?';color:#C00000;font-weight:700':'')+'">'+(x.gm!=null?x.gm:'-')+'</td>'
+      +'<td style="text-align:left;color:#444;padding:9px 10px">'+esc(x.rival||'-')+'</td>'
+      +'<td style="text-align:center;padding:9px 8px">'+esc(x.price||'-')+'</td>'
+      +'<td style="text-align:center;padding:9px 8px">'+esc(x.action||'-')+'</td>'
+      +'<td style="text-align:left;font-weight:700;padding:9px 10px">'+esc(x.advice||'-')+'</td>'
+      +'<td style="text-align:left;color:#777;padding:9px 10px">'+esc(x.note||'')+'</td>'
       +'</tr>';
   });
-  h+='</table>';
+  h+='</table></div>';
 
   // 结论
   var nA=A27.filter(function(x){return x.grade==='A';});
