@@ -370,6 +370,39 @@ ul{margin:4px 0 4px 20px;font-size:12.5px}li{margin:3px 0}
 <div class="warnbox"><b>ASIN层结论：</b>①<b>加钱加对的只有3个</b>（LKM8RY/PMW6L9/HZQ2RH，销售+40%~107%），<b>加钱加错的3个</b>（04300/J1VTZJ/LJ9VPY，ACOS全恶化到31-34%）；②<b>销售下滑TOP10中有5个是"砍钱砍的"</b>（PRF7R/HZXHWS/PVT97T/PMW6L9减钱后销售大降）——<b>"砍钱=省广告费+丢销售"的账没算清</b>；③B0CNG7HR6Y（-92%）需要单独查——11月还在烧$17.5零单，是断货还是listing被改坏了。<b>先查库存：有货就重开广告+查listing；无货就停广告等补货。</b></div>
 </div>
 
+<!-- ========== 8.5 11月问题与12月规则 ========== -->
+<div class="panel">
+  <h2>8.5 · 11月问题定性与12月动作规则（定稿）</h2>
+  <h3>8.5.1 11月两大问题</h3>
+  <table>
+    <tr><th>问题</th><th>具体表现</th><th>数据证据</th><th>12月对策</th></tr>
+    <tr><td class="l"><b>① 广告不够精细</b></td><td class="l">批量模板建组建词：3,811个词只有约10档bid（$1.24覆盖971词）、99.9%广泛匹配（broad 3,807/exact 4）、未按ACOS/VIO/建议竞价分层；412个活动日预算统一$8</td><td class="l">出价一刀切、匹配方式失控、冷门车型无门槛（0单词$626.78/占34.1%）</td><td class="l"><b>接入MCP数据驱动</b>：领星MCP（活动/词/投放/搜索词×2月）+ BI MCP（损益/销量）+ VIO MCP（保有量），按ACOS×VIO×建议竞价三维分层，替代人工批量模板</td></tr>
+    <tr><td class="l"><b>② 促销不及时</b></td><td class="l">优惠力度不及竞对，销量下滑明显</td><td class="l">11月销量1,315件（<span class="bad">-23.2%</span>）、销售额-24.5%、8款腰斩SKU（73,427→25,646元）</td><td class="l">促销日历前置（黑五11/27、网一12/1、圣诞）；<b>竞对价格周度监控</b>（Sorftime 竞对ASIN价格/优惠），让价与广告联动（促销期加预算承接流量）</td></tr>
+  </table>
+  <h3>8.5.2 12月出价规则（定稿，已写入操作表）</h3>
+  <table>
+    <tr><th>#</th><th>规则</th><th>判定条件</th><th>动作</th><th>覆盖</th></tr>
+    <tr><td>1</td><td class="l"><b>出价过高</b></td><td>ACOS <b>≥12%</b></td><td class="l">调整到 <b>Amazon建议竞价</b>（recommends.suggested；无建议价则降15%）</td><td>高ACOS词</td></tr>
+    <tr><td>1</td><td class="l"><b>出价过高</b></td><td>ACOS <b>&lt;12%</b></td><td class="l"><b>下调10%</b></td><td>低ACOS词（含明星词）</td></tr>
+    <tr><td>2</td><td class="l"><b>无效出价</b></td><td>VIO保有量过低 + 无出单</td><td class="l"><b>直接关停</b>（VIO&lt;5万辆）或 <b>竞价压到极低</b>（VIO 5-20万→$0.15）</td><td>42词关停 / 69词压价</td></tr>
+    <tr><td>3</td><td class="l"><b>关键词级别</b></td><td>年份词难出单</td><td class="l">按广告组排查搜索词 + 单车型VIO，逐组给结论（见8.5.3）</td><td>325个0单车型词</td></tr>
+  </table>
+  <div class="warnbox"><b>规则落地后的执行结果（已写入Excel Sheet2，422词）：</b>降至0（关停/否词）<b>76词</b>、降价<b>337词</b>（ACOS&lt;12%降10% + 0单降50% + VIO低压到$0.15）、加价<b>8词</b>（ACOS≥12%但建议竞价高于现价的"调到建议价"）。<b>注意：ACOS&lt;12%也下调10%是我按您的规则执行的——这会让高效词的曝光略降，请确认是否保留明星词（kona/tucson/soul ACOS 3-4%）不降或只降5%。</b></div>
+  <h3>8.5.3 关键词级搜索词排查（12个TOP活动 · 294个搜索词 · 年份类256个）</h3>
+  <table>
+    <tr><th>VIO分档</th><th>年份类搜索词</th><th>花费</th><th>其中0单</th><th>结论</th></tr>
+    <tr><td class="l">A 真冷门（&lt;5万）</td><td>1</td><td>$1.22</td><td>1</td><td class="l">搜索词层冷门占比极低（冷门问题主要在"关键词投放层"而非"搜索词层"）</td></tr>
+    <tr><td class="l">B 中等（5-20万）</td><td>2</td><td>$2.94</td><td>2</td><td class="l">—</td></tr>
+    <tr><td class="l"><b>C 大盘（&gt;20万）</b></td><td>23</td><td>$28.86</td><td><b>14</b></td><td class="l"><b>大盘车0单：</b>2017 highlander（VIO 557万）、2016 yukon denali（244万）、2012 sienna（359万）、2019 mdx（174万）——<b>有流量没转化=listing/价格问题</b></td></tr>
+    <tr><td class="l">未匹配（词序异常）</td><td>230</td><td>$371.53</td><td>167</td><td class="l">搜索词写法多样（如"blower motor tahoe 2017"），VIO匹配率约10%——<b>需建立词序归一化规则</b></td></tr>
+  </table>
+  <div class="errbox"><b>第3条（关键词级排查）的结论：</b><br>
+  ①<b>"年份词难出单"的主战场在关键词投放层</b>（325个0单车型词/$626.78，A档42词关停、B档69词压价、C档213词查listing），搜索词层只是结果。<br>
+  ②<b>搜索词层暴露的大盘车0单（highlander/yukon/sienna/mdx）印证了C档结论</b>——这些车有搜索量、有点击，就是不转化：应查listing标题（75字符）、五点适配、主图、价格、评分。<br>
+  ③<b>VIO匹配率只有10%</b>（230/256未匹配）——搜索词词序与VIO车型名不一致（"tahoe 2017"vs"Tahoe"），12月需建立<b>车型词典归一化</b>（含别称/词序），否则搜索词级VIO判断不可靠。<br>
+  ④<b>机制建议：</b>每周一自动拉搜索词→归一新化→按"VIO低+0单"和"未投放+有单"两个清单处理（前者否词、后者扩词）。</div>
+</div>
+
 <!-- ========== 9. 错误教训 ========== -->
 <div class="panel">
   <h2>9 · 错误教训（本月6条，按金额排序）</h2>
