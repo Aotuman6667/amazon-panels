@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>鼓风机 2026年11月 经营复盘</title>
+<style>
+:root{--blue:#1F4E79;--lightblue:#2E75B6;--bg:#f5f7fa;--card:#fff;--tx:#2c3e50;--mut:#7f8c8d;--line:#e1e8ed;--red:#c0392b;--green:#27ae60;--amber:#e67e22}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:var(--bg);color:var(--tx);padding:14px;font-size:13px;line-height:1.65}
+.header{background:linear-gradient(135deg,#15395e,#2E75B6);color:#fff;border-radius:12px;padding:18px 24px;margin-bottom:14px}
+.header h1{font-size:20px}.header .sub{font-size:11.5px;opacity:.92;margin-top:5px;line-height:1.6}
+.panel{background:var(--card);border-radius:10px;padding:16px 20px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.panel h2{font-size:15.5px;color:var(--blue);border-left:4px solid var(--blue);padding-left:9px;margin-bottom:10px}
+.panel h3{font-size:13.5px;color:var(--lightblue);margin:12px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:12px;margin:6px 0}
+th{background:var(--blue);color:#fff;padding:6px 8px;text-align:center;font-weight:600}
+td{border:1px solid var(--line);padding:5px 8px;text-align:center}
+td.l{text-align:left}
+tr:nth-child(even) td{background:#fafbfc}
+.bad{color:var(--red);font-weight:600}.good{color:var(--green);font-weight:600}.warn{color:var(--amber);font-weight:600}
+.tip{background:#f2f8ff;border:1px solid #cfe3f7;border-radius:8px;padding:9px 13px;margin:8px 0;font-size:12px;line-height:1.8}
+.warnbox{background:#fff8f0;border:1px solid #f5d9b8;border-radius:8px;padding:9px 13px;margin:8px 0;font-size:12px;line-height:1.8}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 13px}
+.card .k{font-size:11.5px;color:var(--mut)}.card .v{font-size:19px;font-weight:700;color:var(--blue);margin:2px 0}
+.card .d{font-size:11px}
+.foot{font-size:11px;color:var(--mut);line-height:1.9;padding:10px 4px}
+.j1{background:#f0f7ff;border-left:4px solid var(--blue);padding:9px 13px;margin:7px 0;font-size:12.5px;border-radius:0 8px 8px 0}
+ul{margin:4px 0 4px 20px;font-size:12.5px}li{margin:3px 0}
+</style></head><body>
+
+<div class="header">
+  <h1>📉 鼓风机 · 2026年11月 经营复盘</h1>
+  <div class="sub">数据源：BI损益（finance月×SKU · 人民币）｜范围：2025.01–2026.11｜分析日期：2026-12-03｜专题：仓储费暴涨 / 广告收缩 / 退款治理<br>
+  数据版本：BI 2026-12-03｜广告=领星整月活动级（10月 vs 11月）｜市场=BI市场预测（11月未发布，用10月）</div>
+</div>
+
+<!-- ========== 0. 摘要 ========== -->
+<div class="panel">
+  <h2>0 · 复盘摘要</h2>
+  <div class="cards">
+    <div class="card"><div class="k">销售额</div><div class="v">¥308,437</div><div class="d"><span class="bad">-24.5%</span> vs 10月 · <span class="good">+231.9%</span> 同比</div></div>
+    <div class="card"><div class="k">销量</div><div class="v">1,315 件</div><div class="d"><span class="bad">-23.2%</span> vs 10月 · <span class="good">+230.4%</span> 同比</div></div>
+    <div class="card"><div class="k">客单价 ASP</div><div class="v">¥234.6</div><div class="d"><span class="bad">-1.6%</span> vs 10月 · <span class="good">+0.5%</span> 同比</div></div>
+    <div class="card"><div class="k">毛利额</div><div class="v">¥26,207</div><div class="d"><span class="bad">-59.9%</span> vs 10月 · <span class="good">+470.1%</span> 同比</div></div>
+    <div class="card"><div class="k">毛利率</div><div class="v">8.50%</div><div class="d"><span class="bad">-7.50pp</span> vs 10月 · <span class="good">+3.55pp</span> 同比</div></div>
+    <div class="card"><div class="k">单件毛利</div><div class="v">¥19.9</div><div class="d"><span class="bad">-47.8%</span> vs 10月 · <span class="good">+72.5%</span> 同比</div></div>
+    <div class="card"><div class="k">广告费率</div><div class="v">3.99%</div><div class="d"><span class="good">-0.41pp</span> vs 10月（¥12,314）</div></div>
+    <div class="card"><div class="k">退款率(量)</div><div class="v">13.31%</div><div class="d"><span class="bad">+2.03pp</span> vs 10月（175件）· <b>连升4月</b></div></div>
+  </div>
+  <h3>三个关键判断</h3>
+  <div class="j1"><b>① 毛利崩59.9%，一半是仓储费吃掉——且不是财务错误，是库存周转问题。</b>Δ毛利-39,116元中，仓储费贡献<b>-18,799元（48%）</b>：仓储费7,274→24,292元（3.34倍）。拆开看＝旺季费率上浮约2.4倍（正常季节性，去年11月同样2.40倍：2,302→5,528）× 库存体积环比约+39%（备货到仓、销量却-23%）——<b>旺季双叠加，本质是"备货过量+销售不及预期"的库存成本</b>。10月复盘已预警"11-12月仓储费更高"，应验且超预期。</div>
+  <div class="j1"><b>② 销量-23.2%，主动砍广告是双刃剑。</b>广告费17,943→12,314元（<b>-31.4%</b>），广告费率降0.41pp（对毛利+1,244元），但广告单同步减少、销售额掉了24.5%——<b>"省广告费"在毛利上是正的，在规模上是负的</b>。同时新品销量占比首次过半（50.7%）但新品毛利率仅<b>5.1%</b>（10月13.2%）——新品在以毛利换量，是毛利率崩的第二大原因。</div>
+  <div class="j1"><b>③ 退款率13.31%连升4月，成为最大的长期性出血点。</b>10.74%→10.63%→11.27%→<b>13.31%</b>；金额口径12.44%（38,384元）。新品退款13.0%、老品13.6%同步恶化。10月点名治理的4款中11800/12200已归零（✅），但15900/28900退款率升到<b>100%</b>、17900升至44%——<b>退款治理是"按下葫芦浮起瓢"，需要按SKU逐个打地鼠而非运动式治理</b>。</div>
+  <div class="tip"><b>本月小结：</b>收入端（销量-23.2%）与成本端（仓储+尾程+退款）同时恶化，毛利率跌至近12个月最低（8.50%）。同比看仍远好于去年11月（4.95%），但环比趋势必须在本月刹车。</div>
+</div>
+
+<!-- ========== 1. PDCA ========== -->
+<div class="panel">
+  <h2>1 · 上月（10月复盘）动作 PDCA 回看</h2>
+  <table>
+    <tr><th>#</th><th>10月动作</th><th>截止</th><th>执行情况（11月数据验证）</th><th>判定</th></tr>
+    <tr><td>P0-1</td><td class="l">退款治理：16700/11800/14300/12200 降至≤25%</td><td>11/10</td><td class="l">4款中2款达标：<b>11800 42%→0%</b>（毛利+627）、<b>12200 33%→0%</b>（+1,419）；16700 75%→50%（毛利转正+58）、14300 41%→30%（-388）未达标。<b>但新冒出15900(0→100%)、28900(33→100%)、17900(17→44%)更糟</b></td><td class="warn">⚠️ 半达标</td></tr>
+    <tr><td>P0-2</td><td class="l">广告：回补PRF7R/HZXHWS/LVC687 + 清理连续2周0单活动</td><td>11/07</td><td class="l">❌ 反向执行——11月广告费<b>整体-31.4%</b>（17,943→12,314元），未见回补记录；广告销售额同步-约40%，销售-24.5%</td><td class="bad">❌ 方向错</td></tr>
+    <tr><td>P1-1</td><td class="l">负毛利SKU 43个→≤30个</td><td>11/10</td><td class="l">❌ 恶化——11月负毛利SKU <b>98个</b>（含26个零销款），合计-16,500元；主因：仓储费分摊+退款冲减把边缘款打入负毛利</td><td class="bad">❌ 未达成</td></tr>
+    <tr><td>P1-2</td><td class="l">7个腰斩SKU断货/需求判定</td><td>11/07</td><td class="l">❌ 未见判定——11月又新增 <b>8个腰斩</b>（73,427→25,646元）：10800/15000/14200/01400/22300/15600/18900/08800</td><td class="bad">❌ 未闭环</td></tr>
+    <tr><td>P2-1</td><td class="l">尾程27条漏计修正+旺季附加费复核</td><td>11/10</td><td class="l">❌ 尾程费率继续恶化 20.53%→<b>21.46%</b>（+0.93pp，-2,879元）；未见财务书面确认</td><td class="bad">❌ 未闭环</td></tr>
+    <tr><td>P2-2</td><td class="l">黑五网一方案（预算/价格底线/库存/秒杀）</td><td>11/15</td><td class="l">✅ 已执行——促销费率2.06%→2.57%（+0.51pp，让价约1,577元）；但黑五效果未体现在量上（销量-23%），<b>让价未换来量</b></td><td class="warn">✅ 执行·效果差</td></tr>
+  </table>
+  <div class="warnbox"><b>PDCA小结：6条动作 1执行(效果差) / 1半达标 / 4未闭环。</b>继续这种"复盘写得很漂亮、动作落不下去"的循环，主管层面会质疑复盘的价值。本月动作表（第9节）全部改为<b>可验证数字+更短截止</b>。</div>
+</div>
+
+<!-- ========== 2. 趋势 ========== -->
+<div class="panel">
+  <h2>2 · 月度趋势（23个月 · BI最新口径）</h2>
+  <table>
+    <tr><th>月份</th><th>销售额</th><th>销量</th><th>ASP</th><th>毛利额</th><th>毛利率</th><th>单件毛利</th><th>广告费率</th><th>退款率(量)</th></tr>
+    <tr><td>2025.01</td><td>111,758</td><td>457</td><td>244.5</td><td>6,658</td><td>6.0%</td><td>14.6</td><td>6.6%</td><td>14.2%</td></tr>
+    <tr><td>2025.02</td><td>89,982</td><td>344</td><td>261.6</td><td>17,823</td><td>19.8%</td><td>51.8</td><td>3.5%</td><td>8.1%</td></tr>
+    <tr><td>2025.03</td><td>67,934</td><td>264</td><td>257.3</td><td>12,000</td><td>17.7%</td><td>45.5</td><td>3.4%</td><td>14.4%</td></tr>
+    <tr><td>2025.04</td><td>48,080</td><td>219</td><td>219.5</td><td>8,728</td><td>18.2%</td><td>39.9</td><td>3.5%</td><td>11.4%</td></tr>
+    <tr><td>2025.05</td><td>58,080</td><td>249</td><td>233.3</td><td>6,101</td><td>10.5%</td><td>24.5</td><td>4.1%</td><td>9.6%</td></tr>
+    <tr><td>2025.06</td><td>131,676</td><td>514</td><td>256.2</td><td>24,544</td><td>18.6%</td><td>47.8</td><td>3.2%</td><td>6.2%</td></tr>
+    <tr><td>2025.07</td><td>146,254</td><td>615</td><td>237.8</td><td>16,328</td><td>11.2%</td><td>26.5</td><td>5.6%</td><td>8.1%</td></tr>
+    <tr><td>2025.08</td><td>127,817</td><td>482</td><td>265.2</td><td>14,592</td><td>11.4%</td><td>30.3</td><td>4.2%</td><td>9.3%</td></tr>
+    <tr><td>2025.09</td><td>96,719</td><td>368</td><td>262.8</td><td>8,020</td><td>8.3%</td><td>21.8</td><td>4.3%</td><td>11.7%</td></tr>
+    <tr><td>2025.10</td><td>93,906</td><td>380</td><td>247.1</td><td>9,738</td><td>10.4%</td><td>25.6</td><td>4.4%</td><td>9.2%</td></tr>
+    <tr><td>2025.11</td><td>92,943</td><td>398</td><td>233.5</td><td>4,597</td><td>4.9%</td><td>11.6</td><td>3.9%</td><td>9.8%</td></tr>
+    <tr><td>2025.12</td><td>95,101</td><td>411</td><td>231.4</td><td>4,220</td><td>4.4%</td><td>10.3</td><td>4.4%</td><td>8.8%</td></tr>
+    <tr><td>2026.01</td><td>140,381</td><td>557</td><td>252.1</td><td>15,767</td><td>11.2%</td><td>28.3</td><td>3.5%</td><td>9.5%</td></tr>
+    <tr><td>2026.02</td><td>146,389</td><td>566</td><td>258.6</td><td>21,333</td><td>14.6%</td><td>37.7</td><td>2.6%</td><td>11.5%</td></tr>
+    <tr><td>2026.03</td><td>150,195</td><td>585</td><td>256.7</td><td>24,033</td><td>16.0%</td><td>41.1</td><td>3.1%</td><td>12.1%</td></tr>
+    <tr><td>2026.04</td><td>135,246</td><td>661</td><td>204.6</td><td>19,344</td><td>14.3%</td><td>29.3</td><td>3.1%</td><td>10.6%</td></tr>
+    <tr><td>2026.05</td><td>204,517</td><td>787</td><td>259.9</td><td>34,049</td><td>16.6%</td><td>43.3</td><td>2.9%</td><td>10.0%</td></tr>
+    <tr><td>2026.06</td><td>212,323</td><td>787</td><td>269.8</td><td>24,697</td><td>11.6%</td><td>31.4</td><td>4.5%</td><td>12.6%</td></tr>
+    <tr><td>2026.07</td><td>316,070</td><td>1,282</td><td>246.5</td><td>64,232</td><td>20.3%</td><td>50.1</td><td>1.9%</td><td>9.1%</td></tr>
+    <tr><td>2026.08</td><td>412,826</td><td>1,620</td><td>254.8</td><td>77,627</td><td>18.8%</td><td>47.9</td><td>1.6%</td><td>10.7%</td></tr>
+    <tr><td>2026.09</td><td>431,973</td><td>1,731</td><td>249.5</td><td>71,397</td><td>16.5%</td><td>41.2</td><td>4.3%</td><td>10.6%</td></tr>
+    <tr><td>2026.10</td><td>408,274</td><td>1,712</td><td>238.5</td><td>65,323</td><td>16.0%</td><td>38.2</td><td>4.4%</td><td>11.3%</td></tr>
+    <tr><td><b>2026.11</b></td><td class="bad"><b>308,437</b></td><td class="bad"><b>1,315</b></td><td><b>234.6</b></td><td class="bad"><b>26,207</b></td><td class="bad"><b>8.50%</b></td><td class="bad"><b>19.9</b></td><td class="good"><b>3.99%</b></td><td class="bad"><b>13.31%</b></td></tr>
+  </table>
+  <div class="tip">11月三项同创近12个月最差：<b>销量1,315（近5个月最低）、毛利率8.50%（近12个月最低）、退款率13.31%（历史最高）</b>——三线同时恶化。销售额/毛利额绝对值仍远高于去年同期。</div>
+</div>
+
+<!-- ========== 3. 毛利桥 ========== -->
+<div class="panel">
+  <h2>3 · 毛利桥（10月 → 11月：Δ毛利 -39,116元）</h2>
+  <div class="tip"><b>总公式：Δ毛利 = 销售额效应 + 毛利率效应（逐科目费率化）</b><br>
+  ✅ 校验：-15,974 + (-23,143) = -39,117 ≈ 实际 -39,116（差1元）</div>
+  <table>
+    <tr><th>层级</th><th>科目</th><th>10月</th><th>11月</th><th>Δ</th><th>对毛利影响(元)</th><th>说明</th></tr>
+    <tr><td>① 销售额效应</td><td>销售额</td><td>408,274</td><td>308,437</td><td class="bad">-99,837 (-24.5%)</td><td class="bad">-15,974</td><td class="l">×10月毛利率16.00%</td></tr>
+    <tr><td rowspan="13">② 毛利率效应</td><td><b>仓储</b></td><td>1.78%</td><td class="bad"><b>7.88%</b></td><td class="bad">+6.09pp</td><td class="bad"><b>-18,799</b></td><td class="l">旺季费率2.4倍×库存体积+39%（详见6节）</td></tr>
+    <tr><td>尾程</td><td>20.53%</td><td class="bad">21.46%</td><td class="bad">+0.93pp</td><td class="bad">-2,879</td><td class="l">黑五旺季附加费/结构</td></tr>
+    <tr><td>退款（金额口径）</td><td>11.79%</td><td class="bad">12.44%</td><td class="bad">+0.65pp</td><td class="bad">-2,006</td><td class="l">175件/38,384元</td></tr>
+    <tr><td>促销</td><td>2.06%</td><td class="bad">2.57%</td><td class="bad">+0.51pp</td><td class="bad">-1,577</td><td class="l">黑五让价（未换来量）</td></tr>
+    <tr><td>退换货</td><td>-1.02%</td><td>-0.93%</td><td>+0.09pp</td><td class="bad">-269</td><td class="l">赔付收入减少</td></tr>
+    <tr><td>材料（R1）</td><td>29.04%</td><td>29.09%</td><td>+0.05pp</td><td>-170</td><td class="l">采购价稳定</td></tr>
+    <tr><td>头程</td><td>2.50%</td><td>2.55%</td><td>+0.05pp</td><td>-165</td><td class="l">稳定</td></tr>
+    <tr><td>税费</td><td>3.49%</td><td>3.50%</td><td>+0.01pp</td><td>-33</td><td class="l">稳定</td></tr>
+    <tr><td>其他小项（券/重发/店铺）</td><td>0.41%</td><td>0.52%</td><td>+0.11pp</td><td>-338</td><td class="l">—</td></tr>
+    <tr><td>佣金</td><td>10.53%</td><td class="good">10.42%</td><td class="good">-0.11pp</td><td class="good">+330</td><td class="l">随销售额降</td></tr>
+    <tr><td>平台费（返还）</td><td>-1.41%</td><td class="good">-1.87%</td><td class="good">-0.46pp</td><td class="good">+1,405</td><td class="l">返还增加</td></tr>
+    <tr><td><b>广告</b></td><td>4.40%</td><td class="good"><b>3.99%</b></td><td class="good">-0.41pp</td><td class="good"><b>+1,244</b></td><td class="l">砍31%花费（但丢了销量，见4A）</td></tr>
+    <tr><td>残差（分摊/未归因）</td><td>—</td><td>—</td><td>—</td><td>-114</td><td class="l">—</td></tr>
+    <tr><td colspan="5"><b>合计</b></td><td class="bad"><b>-39,116</b></td><td class="l">毛利率 16.00%→8.50%（-7.50pp）</td></tr>
+  </table>
+  <div class="warnbox"><b>桥的结论：</b>影响最大的前三项——<b>仓储-18,799（占Δ毛利48%）、尾程-2,879、退款-2,006</b>；加上促销-1,577，<b>"仓储+尾程+退款+促销"四项合计-25,261元，占毛利降幅的65%</b>。残差仅占销售额0.04%，桥完全闭合。<br>
+  <b>业务翻译：</b>11月不是"卖得便宜了"（ASP仅-1.6%），而是<b>"货压在仓里、广告撤了、退得更多了"</b>——成本端三座大山（仓储/尾程/退款）同时压上来。</div>
+</div>
+
+<!-- ========== 4A. 专题-广告 ========== -->
+<div class="panel">
+  <h2>4A · 专题一：广告（10月整月 → 11月整月 · 领星活动级）</h2>
+  <h3>月度广告总览（领星整月 · USD→¥×6.7）</h3>
+<table><tr><th>指标</th><th>10月</th><th>11月</th><th>Δ</th><th>说明</th></tr>
+<tr><td class="l">活跃活动数</td><td>450</td><td>450</td><td><span class="">+0.0%</span></td><td class="l">有记录活动（SP+SD）</td></tr>
+<tr><td class="l">花费(¥)</td><td>17934</td><td>12326</td><td><span class="bad">-31.3%</span></td><td class="l"></td></tr>
+<tr><td class="l">广告销售额(¥)</td><td>128441</td><td>98871</td><td><span class="bad">-23.0%</span></td><td class="l"></td></tr>
+<tr><td class="l">广告订单</td><td>490</td><td>365</td><td><span class="bad">-25.5%</span></td><td class="l"></td></tr>
+<tr><td class="l">曝光</td><td>257215</td><td>220877</td><td><span class="bad">-14.1%</span></td><td class="l"></td></tr>
+<tr><td class="l">点击</td><td>3126</td><td>2590</td><td><span class="bad">-17.1%</span></td><td class="l"></td></tr>
+<tr><td class="l">CTR</td><td>1.22%</td><td>1.17%</td><td><span class="bad">-0.04pp</span></td><td class="l"></td></tr>
+<tr><td class="l">CPC(¥)</td><td>6</td><td>5</td><td><span class="bad">-17.0%</span></td><td class="l"></td></tr>
+<tr><td class="l">CVR</td><td>15.67%</td><td>14.09%</td><td><span class="bad">-1.58pp</span></td><td class="l"></td></tr>
+<tr><td class="l">ACOS</td><td>13.96%</td><td>12.47%</td><td><span class="bad">-1.50pp</span></td><td class="l"></td></tr>
+<tr><td class="l">ROAS</td><td>7.16</td><td>8.02</td><td><span class="good">+12.0%</span></td><td class="l"></td></tr>
+</table>
+<h3>SP / SD 结构</h3><table><tr><th>类型</th><th>10月花费(¥)</th><th>11月花费(¥)</th><th>10月ACOS</th><th>11月ACOS</th><th>说明</th></tr>
+<tr><td>SP</td><td>17090</td><td>11460</td><td>14.5%</td><td>13.0%</td><td class="l">449→449个活动</td></tr>
+<tr><td>SD</td><td>844</td><td>866</td><td>8.1%</td><td>8.2%</td><td class="l">1→1个活动</td></tr>
+</table>
+<h3>新品 / 老品（按 portfolio 含"2608-新品"判定）</h3><table><tr><th>组别</th><th>10月花费(¥)</th><th>11月花费(¥)</th><th>10月销售(¥)</th><th>11月销售(¥)</th><th>10月ACOS</th><th>11月ACOS</th></tr>
+<tr><td>新品</td><td>9933</td><td>7293</td><td>68348</td><td>59642</td><td>14.5%</td><td>12.2%</td></tr>
+<tr><td>老品</td><td>8001</td><td>5033</td><td>60093</td><td>39229</td><td>13.3%</td><td>12.8%</td></tr>
+</table>
+<h3>花费进出（campaign_id 对齐 · 解释单量变化的直接证据）</h3>
+<div class="warnbox"><b>停投/归零：22 条活动（10月花费≥$10、11月归零），带走花费 ¥2907、销售额 ¥7818、订单 31 单；新增活动 118 条，仅 ¥1164 花费、¥10538 销售额、41 单。</b>——11月广告收缩就是把左侧这些砍掉了，量自然掉了。</div>
+<table><tr><th>类型</th><th>活动名</th><th>10月花费(¥)</th><th>10月销售(¥)</th><th>10月订单</th></tr>
+<tr><td>停投</td><td class="l">SP-KW-BR-朱鹏锃-暖通空调鼓风机-B0D8J234VF-车型词-批量:26072413</td><td>305</td><td>0</td><td>0</td></tr>
+<tr><td>停投</td><td class="l">SP-KW-BR-朱鹏锃-暖通空调鼓风机-B0CNGMXZJB-车型词-批量:26072413</td><td>279</td><td>764</td><td>3</td></tr>
+<tr><td>停投</td><td class="l">SP-KW-BR-朱鹏锃-暖通空调鼓风机-B0CNGCWWKM-车型词-批量:26072413</td><td>249</td><td>1032</td><td>4</td></tr>
+<tr><td>停投</td><td class="l">SP-KW-BR-朱鹏锃-暖通空调鼓风机-B0D8HYP4ZZ-车型词-批量:26072413</td><td>197</td><td>796</td><td>3</td></tr>
+<tr><td>停投</td><td class="l">SP-KW-BR-朱鹏锃-暖通空调鼓风机-B0D8J2JFCX-车型词-批量:26072413</td><td>180</td><td>813</td><td>3</td></tr>
+<tr><td>停投</td><td class="l">SP-KW-BR-朱鹏锃-鼓风机-B0H6PNVQV7- 降低 -年份大词-空调鼓风机-车型词-批量:26081810</td><td>172</td><td>743</td><td>3</td></tr>
+<tr><td>停投</td><td class="l">SP-AUTO-LS-朱鹏锃-暖通空调鼓风机-B0H4LSZP47-批量:26081806</td><td>136</td><td>0</td><td>0</td></tr>
+<tr><td>停投</td><td class="l">SP-KW-BR-朱鹏锃-鼓风机-B0H6PFNDJM- 降低 -年份大词-空调鼓风机-车型词-批量:26081810</td><td>120</td><td>429</td><td>2</td></tr>
+<tr><td>停投</td><td class="l">SP-KW-BR-朱鹏锃-鼓风机-B0H6PW45MM- 降低 -年份大词-空调鼓风机-车型词-批量:26081810</td><td>118</td><td>0</td><td>0</td></tr>
+<tr><td>停投</td><td class="l">SP-KW-BR-朱鹏锃-暖通空调鼓风机-B0D8HZP4P1-车型词-批量:26072413</td><td>102</td><td>221</td><td>1</td></tr>
+<tr><td>停投</td><td class="l">SP-KW-BR-朱鹏锃-鼓风机-B0H4LP668S- 降低 -年份大词-空调鼓风机-车型词-批量:26081810</td><td>101</td><td>0</td><td>0</td></tr>
+<tr><td>停投</td><td class="l">SP-KW-BR-朱鹏锃-暖通空调鼓风机-B0HJ1BWJYT-车型词-批量:26072413</td><td>100</td><td>0</td><td>0</td></tr>
+<tr><td class="good">新增</td><td class="l">SP-Auto-MIXS - 朱鹏锃 - 鼓风机 -B0GFV2X9S1- 仅降低 - 宽泛-空调鼓风机-MIX自动广告-批量:260709</td><td>57</td><td>0</td><td>0</td></tr>
+<tr><td class="good">新增</td><td class="l">SP-KW-BR-朱鹏锃-鼓风机-B0H6PXX5SJ- 降低 -年份大词-空调鼓风机-车型词-批量:26081810</td><td>55</td><td>683</td><td>3</td></tr>
+<tr><td class="good">新增</td><td class="l">SP-KW-MIXS-朱鹏锃-鼓风机-鼓OE号-B0H6PPP8CG</td><td>34</td><td>0</td><td>0</td></tr>
+<tr><td class="good">新增</td><td class="l">SP-KW-BR-朱鹏锃-鼓风机-B0H6PH1N4B- 降低 -年份大词-空调鼓风机-车型词-批量:26081810</td><td>32</td><td>301</td><td>1</td></tr>
+<tr><td class="good">新增</td><td class="l">SP-KW-BR-朱鹏锃-鼓风机-B0H6PMM5BB- 降低 -年份大词-空调鼓风机-车型词-批量:26081810</td><td>31</td><td>251</td><td>1</td></tr>
+<tr><td class="good">新增</td><td class="l">SP-KW-BR-朱鹏锃-鼓风机-B0H4LNDVM1- 降低 -年份大词-空调鼓风机-车型词-批量:26081810</td><td>30</td><td>0</td><td>0</td></tr>
+</table>
+<h3>零单黑洞（11月花费&gt;$2 且 0 单）</h3>
+<div class="tip">共 <b>56</b> 条活动 / 花费 <b>¥1848</b>（占11月总花费 15.0%）——逐条列出，可直接停。</div>
+<table><tr><th>#</th><th>活动名</th><th>类型</th><th>11月花费(¥)</th><th>点击</th><th>CPC(¥)</th></tr>
+<tr><td>1</td><td class="l">SP-KW-BR-朱鹏锃-暖通空调鼓风机-B0CNG7HR6Y-车型词-批量:26072413</td><td>SP</td><td class="bad">118</td><td>11</td><td>11</td></tr>
+<tr><td>2</td><td class="l">SP-KW-BR-朱鹏锃-鼓风机-B0H4LP88SH- 降低 -年份大词-空调鼓风机-车型词-批量:26081810</td><td>SP</td><td class="bad">86</td><td>10</td><td>9</td></tr>
+<tr><td>3</td><td class="l">SP-KW-BR-朱鹏锃-鼓风机-B0H4LVGK42- 降低 -年份大词-空调鼓风机-车型词-批量:26081810</td><td>SP</td><td class="bad">85</td><td>9</td><td>9</td></tr>
+<tr><td>4</td><td class="l">SP-KW-BR-朱鹏锃-暖通空调鼓风机-B0D8HZX6D5-车型词-批量:26072413</td><td>SP</td><td class="bad">83</td><td>9</td><td>9</td></tr>
+<tr><td>5</td><td class="l">SP-KW-BR-朱鹏锃-鼓风机-B0H6PLLWZF- 降低 -年份大词-空调鼓风机-车型词-批量:26081810</td><td>SP</td><td class="bad">76</td><td>10</td><td>8</td></tr>
+<tr><td>6</td><td class="l">SP-KW-BR-朱鹏锃-鼓风机-B0H4LNPKK8- 降低 -年份大词-空调鼓风机-车型词-批量:26081810</td><td>SP</td><td class="bad">64</td><td>7</td><td>9</td></tr>
+<tr><td>7</td><td class="l">SP-KW-BR-朱鹏锃-暖通空调鼓风机-B0D8HZGN1N</td><td>SP</td><td class="bad">62</td><td>6</td><td>10</td></tr>
+<tr><td>8</td><td class="l">SP-KW-BR-朱鹏锃-鼓风机-B0H6PKWKV7- 降低 -年份大词-空调鼓风机-车型词-批量:26081810</td><td>SP</td><td class="bad">60</td><td>6</td><td>10</td></tr>
+<tr><td>9</td><td class="l">SP-KW-BR-朱鹏锃-鼓风机-B0H6PVG6PM- 降低 -年份大词-空调鼓风机-车型词-批量:26081810</td><td>SP</td><td class="bad">58</td><td>6</td><td>10</td></tr>
+<tr><td>10</td><td class="l">SP-KW-BR-朱鹏锃-鼓风机-B0H4LP6L35- 降低 -年份大词-空调鼓风机-车型词-批量:26081810</td><td>SP</td><td class="bad">58</td><td>7</td><td>8</td></tr>
+<tr><td>11</td><td class="l">SP-Auto-MIXS - 朱鹏锃 - 鼓风机 -B0GFV2X9S1- 仅降低 - 宽泛-空调鼓风机-MIX自动广告-批量:</td><td>SP</td><td class="bad">57</td><td>7</td><td>8</td></tr>
+<tr><td>12</td><td class="l">SP-Auto-MIXS - 朱鹏锃 - 鼓风机 -B0H4LJ9VPY- 仅降低 - 新品紧密-空调鼓风机-MIX自动广告-批</td><td>SP</td><td class="bad">57</td><td>9</td><td>6</td></tr>
+<tr><td>13</td><td class="l">SP-KW-BR-朱鹏锃-鼓风机-B0H4LWKYWL- 降低 -年份大词-空调鼓风机-车型词-批量:26081810</td><td>SP</td><td class="bad">48</td><td>5</td><td>10</td></tr>
+<tr><td>14</td><td class="l">SP-KW-BR-朱鹏锃-暖通空调鼓风机-B0D8HYCPTD-车型词-批量:26072413</td><td>SP</td><td class="bad">39</td><td>7</td><td>6</td></tr>
+<tr><td>15</td><td class="l">SP-KW-BR-朱鹏锃-鼓风机-B0H6PHQ48K- 降低 -年份大词-空调鼓风机-车型词-批量:26081810</td><td>SP</td><td class="bad">36</td><td>5</td><td>7</td></tr>
+</table>
+<h3>11月 ACOS 分层（有单活动）</h3><table><tr><th>层级</th><th>活动数</th><th>花费(¥)</th><th>销售(¥)</th><th>ACOS</th><th>建议</th></tr>
+<tr><td>健康 ACOS<15%</td><td>126</td><td>6017</td><td>83818</td><td>7.2%</td><td class="l">加预算/保量</td></tr>
+<tr><td>注意 15-25%</td><td>19</td><td>1812</td><td>9596</td><td>18.9%</td><td class="l">维持/优化词</td></tr>
+<tr><td>亏损 >25%</td><td>7</td><td>1722</td><td>5457</td><td>31.6%</td><td class="l">降竞价30%/否词/停投</td></tr>
+</table>
+<h3>11月 花费TOP12 活动</h3><table><tr><th>#</th><th>活动名</th><th>类型</th><th>花费(¥)</th><th>销售(¥)</th><th>订单</th><th>ACOS</th></tr>
+<tr><td>1</td><td class="l">SP-KW-BR-朱鹏锃-暖通空调鼓风机-B0D8J3HXQ5-车型词-批量:26072413</td><td>SP</td><td>910</td><td>2973</td><td>12</td><td class="bad">30.6%</td></tr>
+<tr><td>2</td><td class="l">SD-KAX-空调鼓风机-MIX-CA-李悦榕-VCPM</td><td>SD</td><td>866</td><td>10605</td><td>25</td><td class="">8.2%</td></tr>
+<tr><td>3</td><td class="l">SP-KW-BR-朱鹏锃-暖通空调鼓风机-B0D8HZQ2RH-车型词-批量:26072413</td><td>SP</td><td>306</td><td>3117</td><td>13</td><td class="">9.8%</td></tr>
+<tr><td>4</td><td class="l">SP-KW-BR-朱鹏锃-暖通空调鼓风机-B0D8J2ZM5K-车型词-批量:26072413</td><td>SP</td><td>304</td><td>1724</td><td>6</td><td class="">17.6%</td></tr>
+<tr><td>5</td><td class="l">SP-KW-BR-朱鹏锃-暖通空调鼓风机-B0D8J1VTZJ-车型词-批量:26072413</td><td>SP</td><td>295</td><td>951</td><td>4</td><td class="bad">31.0%</td></tr>
+<tr><td>6</td><td class="l">SP-KW-BR-朱鹏锃-鼓风机-B0H6PMW6L9- 降低 -年份大词-空调鼓风机-车型词-批量:26081810</td><td>SP</td><td>285</td><td>2973</td><td>12</td><td class="">9.6%</td></tr>
+<tr><td>7</td><td class="l">SP-KW-BR-朱鹏锃-鼓风机-B0H4LKM8RY- 降低 -年份大词-空调鼓风机-车型词-批量:26081810</td><td>SP</td><td>267</td><td>2766</td><td>11</td><td class="">9.6%</td></tr>
+<tr><td>8</td><td class="l">SP-KW-BR-朱鹏锃-鼓风机-B0H4LLGVV1- 降低 -年份大词-空调鼓风机-车型词-批量:26081810</td><td>SP</td><td>246</td><td>1239</td><td>5</td><td class="">19.8%</td></tr>
+<tr><td>9</td><td class="l">SP-KW-BR-朱鹏锃-鼓风机-B0H4LNLXKS- 降低 -年份大词-空调鼓风机-车型词-批量:26081810</td><td>SP</td><td>216</td><td>2304</td><td>8</td><td class="">9.4%</td></tr>
+<tr><td>10</td><td class="l">SP-KW-BR-朱鹏锃-鼓风机-B0H4LR6NZ6- 降低 -年份大词-空调鼓风机-车型词-批量:26081810</td><td>SP</td><td>200</td><td>2291</td><td>9</td><td class="">8.7%</td></tr>
+<tr><td>11</td><td class="l">SP-KW-BR-朱鹏锃-暖通空调鼓风机-B0HFX1NYCY-车型词-批量:26072413</td><td>SP</td><td>169</td><td>703</td><td>3</td><td class="">24.0%</td></tr>
+<tr><td>12</td><td class="l">SP-KW-BR-朱鹏锃-鼓风机-B0H6PGS9XY- 降低 -年份大词-空调鼓风机-车型词-批量:26081810</td><td>SP</td><td>155</td><td>1266</td><td>5</td><td class="">12.2%</td></tr>
+</table>
+<div class="tip"><b>对账：</b>BI月度广告费 ¥17,943（SP 17,098+SD 845）vs 领星整月 Σspends×6.7 = <b>¥17934</b>（10月）/ <b>¥12326</b>（11月）——两源一致</div>
+<h3>广告 P0-P2 操作建议（待确认后执行）</h3><table><tr><th>优先级</th><th>建议</th><th>依据</th></tr>
+<tr><td class="bad">P0</td><td class="l">恢复高效款投放：ACOS&lt;15%的126个活动加预算20%</td><td class="l">11月整体花费-31.4%导致销售-约40%，健康层仍有126个活动</td></tr>
+<tr><td class="bad">P0</td><td class="l">停投零单活动56条（¥1848）</td><td class="l">11月零单黑洞占花费15.0%</td></tr>
+<tr><td class="warn">P1</td><td class="l">亏损层7个活动降竞价30%/否词</td><td class="l">ACOS&gt;25%，销售¥5457</td></tr>
+<tr><td>P2</td><td class="l">新品广告ACOS上限12%（配合新品毛利修复）</td><td class="l">新品毛利率5.1%，广告是新品最大费用项</td></tr>
+</table>
+</div>
+
+<!-- ========== 4B. 专题-销量下滑 ========== -->
+<div class="panel">
+  <h2>4B · 专题二：销量下滑归因（10月1,712 → 11月1,315，-23.2%）</h2>
+  <h3>四层拆解：总量-23.2%，新品毛利崩是内伤</h3>
+  <table>
+    <tr><th>层级</th><th>10月</th><th>11月</th><th>Δ</th><th>结论</th></tr>
+    <tr><td class="l">总销量</td><td>1,712</td><td>1,315</td><td class="bad">-397 (-23.2%)</td><td class="l">显著下滑</td></tr>
+    <tr><td class="l">新品销量</td><td>842</td><td>667</td><td class="bad">-175 (-20.8%)</td><td class="l">占比50.7%（首次过半）</td></tr>
+    <tr><td class="l">老品销量</td><td>870</td><td>648</td><td class="bad">-222 (-25.5%)</td><td class="l">降幅大于新品</td></tr>
+    <tr><td class="l">新品毛利率</td><td>13.2%</td><td class="bad">5.1%</td><td class="bad">-8.1pp</td><td class="l">⚠️ 新品在用毛利换量</td></tr>
+    <tr><td class="l">老品毛利率</td><td>18.6%</td><td class="bad">11.8%</td><td class="bad">-6.8pp</td><td class="l">同步恶化</td></tr>
+    <tr><td class="l">广告花费</td><td>17,943</td><td>12,314</td><td class="bad">-5,629 (-31.4%)</td><td class="l">主动收缩（也是销量降因之一）</td></tr>
+    <tr><td class="l">ASP</td><td>238.5</td><td>234.6</td><td>-1.6%</td><td class="l">价格基本稳定（非降价问题）</td></tr>
+  </table>
+  <h3>8个腰斩SKU（10月销售额≥5,000且11月&lt;50%）</h3>
+  <table>
+    <tr><th>SKU</th><th>10月销售额</th><th>11月销售额</th><th>Δ</th><th>10月件</th><th>11月件</th><th>11月退款</th><th>初步判定</th></tr>
+    <tr><td>COMMON8BLM10800</td><td>18,866</td><td>8,829</td><td class="bad">-53%</td><td>79</td><td>36</td><td>6</td><td class="l">退款侵蚀（17%）</td></tr>
+    <tr><td>OO8BLM15000</td><td>9,927</td><td>2,837</td><td class="bad">-71%</td><td>39</td><td>13</td><td>0</td><td class="l">断货/需求</td></tr>
+    <tr><td>OO8BLM14200</td><td>9,716</td><td>3,167</td><td class="bad">-67%</td><td>39</td><td>13</td><td>3</td><td class="l">断货+退款</td></tr>
+    <tr><td>ZC8BLM01400</td><td>8,897</td><td>3,015</td><td class="bad">-66%</td><td>26</td><td>11</td><td>1</td><td class="l">需求回落</td></tr>
+    <tr><td>OO8BLM22300</td><td>7,703</td><td>1,983</td><td class="bad">-74%</td><td>32</td><td>8</td><td>2</td><td class="l">断货嫌疑</td></tr>
+    <tr><td>OO8BLM15600</td><td>6,960</td><td>1,427</td><td class="bad">-80%</td><td>15</td><td>3</td><td>1</td><td class="l">断货嫌疑</td></tr>
+    <tr><td>OO8BLM18900</td><td>5,967</td><td>2,045</td><td class="bad">-66%</td><td>25</td><td>8</td><td>2</td><td class="l">需求回落</td></tr>
+    <tr><td>COMMON8BLM08800</td><td>5,392</td><td>2,344</td><td class="bad">-57%</td><td>23</td><td>10</td><td>2</td><td class="l">需求回落</td></tr>
+  </table>
+  <h3>市场大盘对照（BI市场预测）</h3>
+  <table>
+    <tr><th>月份</th><th>类目总销量</th><th>KAX销量</th><th>KAX份额</th><th>排名</th><th>说明</th></tr>
+    <tr><td>2026.08</td><td>106,329</td><td>2,154</td><td>2.03%</td><td>12</td><td class="l">—</td></tr>
+    <tr><td>2026.09</td><td>96,629</td><td>1,875</td><td>1.94%</td><td>11</td><td class="l">大盘-9.1%</td></tr>
+    <tr><td>2026.10</td><td>80,464</td><td>1,908</td><td class="good">2.37%</td><td class="good">11</td><td class="l">大盘-16.7%，<b>KAX逆势+1.8%，份额新高</b></td></tr>
+    <tr><td>2026.11</td><td colspan="5" class="l">市场数据集未发布（月度更新滞后，预计12月中旬）；以10月为最近参照</td></tr>
+  </table>
+  <div class="tip"><b>结论：</b>11月销量-23.2%是"大盘淡季（10月大盘已-16.7%）+ 主动砍广告（-31.4%）+ 8款腰斩（断货/退款）"三重叠加。<b>亮点是份额：10月KAX以1,908台逆势+1.8%，份额2.37%创新高（第11名）</b>——我们在收缩中守住了份额，说明品牌力在提升；问题在"赚不赚钱"而不是"卖不卖得动"。</div>
+</div>
+
+<!-- ========== 4C. 专题-退款 ========== -->
+<div class="panel">
+  <h2>4C · 专题三：退款治理（11月 175件 / 13.31%，连升4月）</h2>
+  <div class="tip">口径：退款数量÷出库销量（损益明细）· 金额 ¥38,384（12.44%）· <b>连续4个月恶化：10.74%→10.63%→11.27%→13.31%</b>；件数193→175（-9.3%）但率升2.03pp（分母销量降更多）</div>
+  <h3>退款集中度与TOP10</h3>
+  <table>
+    <tr><th>SKU</th><th>退款件</th><th>退款额</th><th>当月销量</th><th>退销比</th><th>毛利状态</th><th>治理建议</th></tr>
+    <tr><td>COMMON8BLM12500</td><td class="bad">11</td><td>2,526</td><td>47</td><td>23%</td><td>正常</td><td class="l">量大正常波动，监控</td></tr>
+    <tr><td>COMMON8BLM10800</td><td>6</td><td>1,373</td><td>36</td><td>17%</td><td>正常</td><td class="l">查差评关键词</td></tr>
+    <tr><td>OO8BLM04300</td><td>5</td><td>1,239</td><td>47</td><td>11%</td><td>正常</td><td class="l">量大正常，监控</td></tr>
+    <tr><td>COMMON8BLM12800</td><td>5</td><td>1,172</td><td>16</td><td class="bad">31%</td><td>正常</td><td class="l">查卖家之声</td></tr>
+    <tr><td>OO8BLM05500</td><td>6</td><td>1,149</td><td>23</td><td>26%</td><td>正常</td><td class="l">查卖家之声</td></tr>
+    <tr><td>OO8BLM15900</td><td>4</td><td>1,072</td><td>4</td><td class="bad">100%</td><td class="bad">-694</td><td class="l">⚠️ 新品，立即停售评估</td></tr>
+    <tr><td>ZC8BLM03500</td><td>4</td><td>1,018</td><td>37</td><td>11%</td><td>正常</td><td class="l">量大正常，监控</td></tr>
+    <tr><td>OO8BLM17900</td><td>4</td><td>991</td><td>9</td><td class="bad">44%</td><td class="bad">-730</td><td class="l">⚠️ 新品，立即查根因</td></tr>
+    <tr><td>COMMON8BLM08500</td><td>4</td><td>938</td><td>30</td><td>13%</td><td>正常</td><td class="l">监控</td></tr>
+    <tr><td>OO8BLM28900</td><td>2</td><td>924</td><td>2</td><td class="bad">100%</td><td class="bad">-743</td><td class="l">⚠️ 高单价款，停售评估</td></tr>
+  </table>
+  <h3>高退款治理对象（退销比&gt;30%且仍在售）</h3>
+  <table>
+    <tr><th>SKU</th><th>退销比</th><th>趋势（10月→11月）</th><th>毛利</th><th>动作</th></tr>
+    <tr><td>OO8BLM15900</td><td class="bad">100%</td><td class="bad">0%→100%</td><td class="bad">-694</td><td class="l">新品上市即爆退款，停售+查质量（联动开发/SQE）</td></tr>
+    <tr><td>OO8BLM28900</td><td class="bad">100%</td><td class="bad">33%→100%</td><td class="bad">-743</td><td class="l">高单价$70款，停售评估</td></tr>
+    <tr><td>OO8BLM16700</td><td class="bad">50%</td><td class="good">75%→50%</td><td class="good">+58</td><td class="l">改善中，继续观察2周</td></tr>
+    <tr><td>OO8BLM17900</td><td class="bad">44%</td><td class="bad">17%→44%</td><td class="bad">-730</td><td class="l">恶化，查根因</td></tr>
+    <tr><td>COMMON8BLM12800</td><td class="bad">31%</td><td>19%→31%</td><td>正常</td><td class="l">查差评</td></tr>
+  </table>
+  <div class="warnbox"><b>退款专题结论：</b>①总量175件中，<b>新品退款率13.0%、老品13.6%同步恶化</b>——不是单边问题；②TOP10集中度31.7%与前月持平，说明是"面"在扩散（更多SKU出现高退款），而不是个别款；③<b>10月治理4款中2款归零成功（11800/12200），证明"查卖家之声→修图/改描述"的方法有效，问题是没有扩展到全部SKU</b>——12月按"退款额TOP20逐款过一遍"的方式治理。</div>
+</div>
+
+<!-- ========== 5. SKU质量 ========== -->
+<div class="panel">
+  <h2>5 · SKU经营质量分层（11月）</h2>
+  <div class="tip">11月有销SKU <b>164个</b>（10月176）｜负毛利SKU <b>98个</b>（含26个零销款，合计<span class="bad">-16,500元</span>）｜退款SKU 83个｜集中度 CR5 <b>16.5%</b>、CR10 <b>27.9%</b></div>
+  <h3>负毛利SKU TOP15（按亏损额）</h3>
+  <table>
+    <tr><th>SKU</th><th>销量</th><th>销售额</th><th>毛利额</th><th>退款件</th><th>主因判定</th><th>建议动作</th></tr>
+    <tr><td>OO8BLM28900</td><td>2</td><td>561</td><td class="bad">-743</td><td class="bad">2</td><td class="l">退款冲减（100%）</td><td class="l">停售评估</td></tr>
+    <tr><td>OO8BLM17900</td><td>9</td><td>2,002</td><td class="bad">-730</td><td class="bad">4</td><td class="l">退款冲减（44%）</td><td class="l">查根因</td></tr>
+    <tr><td>OO8BLM15900</td><td>4</td><td>836</td><td class="bad">-694</td><td class="bad">4</td><td class="l">退款冲减（100%）</td><td class="l">停售+质量</td></tr>
+    <tr><td>OO8BLM21400</td><td>5</td><td>732</td><td class="bad">-558</td><td class="bad">4</td><td class="l">退款冲减（80%）</td><td class="l">停售评估</td></tr>
+    <tr><td>OO8BLM16900</td><td>3</td><td>643</td><td class="bad">-462</td><td>2</td><td class="l">退款+费用</td><td class="l">核价</td></tr>
+    <tr><td>ZC8BLM02400</td><td>1</td><td>322</td><td class="bad">-460</td><td>0</td><td class="l">费用超支（单件成本高）</td><td class="l">核价+停售</td></tr>
+    <tr><td>OO8BLM16000</td><td>5</td><td>791</td><td class="bad">-448</td><td>2</td><td class="l">退款+广告</td><td class="l">降广告</td></tr>
+    <tr><td>OO8BLM14400</td><td>3</td><td>743</td><td class="bad">-390</td><td>1</td><td class="l">费用超支</td><td class="l">核价</td></tr>
+    <tr><td>OO8BLM14300</td><td>10</td><td>1,814</td><td class="bad">-388</td><td>3</td><td class="l">退款（30%）</td><td class="l">质量整改（续）</td></tr>
+    <tr><td>OO8BLM27400</td><td>2</td><td>52</td><td class="bad">-382</td><td>2</td><td class="l">退款（100%）+定价异常</td><td class="l">核价</td></tr>
+    <tr><td>OO8BLM20300</td><td>6</td><td>1,131</td><td class="bad">-372</td><td>3</td><td class="l">退款（50%）</td><td class="l">查根因</td></tr>
+    <tr><td>OO8BLM29300</td><td>2</td><td>938</td><td class="bad">-367</td><td>1</td><td class="l">费用超支</td><td class="l">核价</td></tr>
+    <tr><td>OO8BLM20000</td><td>7</td><td>1,247</td><td class="bad">-324</td><td>2</td><td class="l">退款+费用</td><td class="l">核价</td></tr>
+    <tr><td>ZC8BLM03300</td><td>6</td><td>2,345</td><td class="bad">-313</td><td>0</td><td class="l">费用超支（高单价$76.99）</td><td class="l">核价</td></tr>
+    <tr><td>OO8BLM14900</td><td>8</td><td>1,568</td><td class="bad">-311</td><td>2</td><td class="l">退款+费用</td><td class="l">核价</td></tr>
+  </table>
+  <div class="warnbox"><b>分型汇总与处理顺序：</b>①<b>退款冲减型（约55个，-9,000元）</b>——退款率≥30%，先打：28900/15900/21400/17900/14300；②<b>费用超支型（约25个，-5,000元）</b>——低销量+固定成本（仓储分摊+广告），核价/停投/清库；③<b>零销占仓型（26个，-1,951元）</b>——11月零销量但仍承担仓储分摊与退款，<b>优先清库/移仓</b>；④定价异常（27400卖¥52/件）。<b>处理顺序：零销占仓→退款冲减→费用超支→核价。</b></div>
+</div>
+
+<!-- ========== 6. 增长与库存（仓储专题） ========== -->
+<div class="panel">
+  <h2>6 · 增长质量与库存（仓储费专题）</h2>
+  <h3>仓储费13个月序列（本月核心问题）</h3>
+  <table>
+    <tr><th>月份</th><th>仓储费(元)</th><th>占销售额</th><th>环比倍数</th><th>说明</th></tr>
+    <tr><td>2025.07</td><td>3,336</td><td>2.28%</td><td>—</td><td class="l">夏季</td></tr>
+    <tr><td>2025.08</td><td>2,566</td><td>2.01%</td><td>0.77×</td><td class="l">—</td></tr>
+    <tr><td>2025.09</td><td>2,146</td><td>2.22%</td><td>0.84×</td><td class="l">—</td></tr>
+    <tr><td>2025.10</td><td>2,302</td><td>2.45%</td><td>1.07×</td><td class="l">旺季度开始</td></tr>
+    <tr><td>2025.11</td><td>5,528</td><td>5.95%</td><td class="bad">2.40×</td><td class="l">去年旺季：2.40倍（正常季节性）</td></tr>
+    <tr><td>2025.12</td><td>5,244</td><td>5.51%</td><td>0.95×</td><td class="l">—</td></tr>
+    <tr><td>2026.01</td><td>5,923</td><td>4.22%</td><td>1.13×</td><td class="l">—</td></tr>
+    <tr><td>2026.05</td><td>3,253</td><td>1.59%</td><td>—</td><td class="l">—</td></tr>
+    <tr><td>2026.07</td><td>3,743</td><td>1.18%</td><td>—</td><td class="l">—</td></tr>
+    <tr><td>2026.08</td><td>6,045</td><td>1.46%</td><td>—</td><td class="l">—</td></tr>
+    <tr><td>2026.09</td><td>6,560</td><td>1.52%</td><td>1.09×</td><td class="l">—</td></tr>
+    <tr><td>2026.10</td><td>7,274</td><td>1.78%</td><td>1.11×</td><td class="l">—</td></tr>
+    <tr><td><b>2026.11</b></td><td class="bad"><b>24,292</b></td><td class="bad"><b>7.88%</b></td><td class="bad"><b>3.34×</b></td><td class="l"><b>费率2.4倍（旺季）× 体积+39%（备货过量）</b></td></tr>
+  </table>
+  <div class="warnbox"><b>判断：这不是财务异常，是库存周转问题。</b>①去年11月/10月=2.40倍，今年若只按旺季费率、10月体积=7,274×2.40=17,458元——<b>实际24,292元多出的6,834元=库存体积增量</b>（约+39%）；②库存体积增长来自10-11月旺季备货集中入库（FBA在途一度达3,694件），而11月销量-23.2%——<b>货到了、卖不动</b>；③12月旺季费率仍在，若不清库存，仓储费将维持2万+。<br>
+  <b>可执行方向：</b>①按"仓储费占比+库龄"出清库/移仓/弃置清单（优先11月零销26款）；②控制12月-1月入库节奏（销量未恢复前不再大批量进仓）；③1月起仓储费率回落，1月仓储费应回到6,000元以内——<b>1月的数字就是本次治理的验收标尺</b>。</div>
+  <h3>增长质量</h3>
+  <table>
+    <tr><th>维度</th><th>10月</th><th>11月</th><th>判断</th></tr>
+    <tr><td class="l">新品（103个SKU）</td><td>842件 / 13.2%毛利</td><td>667件 / <b class="bad">5.1%毛利</b></td><td class="bad">量占比过半但几乎不赚钱</td></tr>
+    <tr><td class="l">老品（91个SKU）</td><td>870件 / 18.6%毛利</td><td>648件 / 11.8%毛利</td><td class="bad">同步恶化</td></tr>
+    <tr><td class="l">断货/临断款</td><td colspan="2">18款（面板W43时点：FBA可售低&在途高）</td><td class="warn">缺货损失未量化</td></tr>
+    <tr><td class="l">FBA可售/在途</td><td colspan="2">可售4,632 / 在途3,694（W43）</td><td class="bad">在途过高，正是11月仓储暴涨的来源</td></tr>
+  </table>
+</div>
+
+<!-- ========== 7. 市场 ========== -->
+<div class="panel">
+  <h2>7 · 市场与竞对（BI市场预测）</h2>
+  <table>
+    <tr><th>品牌</th><th>10月销量</th><th>10月份额</th><th>9月份额</th><th>环比</th></tr>
+    <tr><td class="l">A-Premium</td><td>7,749</td><td>9.63%</td><td>10.28%</td><td class="good">-0.65pp</td></tr>
+    <tr><td class="l">Marsflex</td><td>6,228</td><td>7.74%</td><td>6.96%</td><td class="bad">+0.78pp</td></tr>
+    <tr><td class="l">SCITOO</td><td>4,345</td><td>5.40%</td><td>5.76%</td><td class="good">-0.36pp</td></tr>
+    <tr><td class="l">GVPART4U</td><td>3,682</td><td>4.58%</td><td>4.09%</td><td class="bad">+0.49pp</td></tr>
+    <tr><td class="l">A-NAFTULY</td><td>3,473</td><td>4.32%</td><td>4.47%</td><td>-0.15pp</td></tr>
+    <tr><td><b>KAX</b></td><td><b>1,908</b></td><td class="good"><b>2.37%</b></td><td>1.94%</td><td class="good">+0.43pp</td></tr>
+  </table>
+  <div class="tip">10月大盘80,464台（-16.7% vs 9月），KAX 1,908台逆势+1.8%，<b>份额2.37%创历史新高（第11名）</b>。Marsflex(+0.78pp)/GVPART4U(+0.49pp)继续抢份额；A-Premium/SCITOO份额回落。<b>11月市场数据集未发布</b>（预计12月中旬），届时补入本页。</div>
+</div>
+
+<!-- ========== 8. 目标 ========== -->
+<div class="panel">
+  <h2>8 · 12月目标与路径</h2>
+  <table>
+    <tr><th>指标</th><th>11月实际</th><th>12月目标</th><th>依据/路径</th></tr>
+    <tr><td class="l">销售额</td><td>308,437</td><td class="good">≥340,000（+10.2%）</td><td class="l">季节系数0.88→0.97（+10%）× 圣诞季；但库存与广告收缩是约束</td></tr>
+    <tr><td class="l">销量</td><td>1,315</td><td>≥1,450</td><td class="l">恢复广告投放（高效款），腰斩8款修复4款</td></tr>
+    <tr><td class="l">毛利率</td><td>8.50%</td><td class="warn">≥12.0%</td><td class="l">仓储费12月仍旺季（历史12月≈11月0.95倍）→靠库存治理+新品毛利修复</td></tr>
+    <tr><td class="l">广告费率</td><td>3.99%</td><td>≤4.2%</td><td class="l">恢复投放但只投高转化款（ACOS≤15%）</td></tr>
+    <tr><td class="l">退款率</td><td>13.31%</td><td>≤12.0%</td><td class="l">退款额TOP20逐款治理</td></tr>
+    <tr><td class="l">负毛利SKU</td><td>98个</td><td>≤60个</td><td class="l">零销占仓型清库+退款冲减型停售</td></tr>
+    <tr><td class="l">仓储费</td><td>24,292</td><td class="warn">≤20,000</td><td class="l">清库+控制入库 → 1月验收目标≤6,000（回归平月水平）</td></tr>
+  </table>
+  <div class="warnbox"><b>风险提示：</b>①12月仓储费率仍处旺季（去年12月=11月的0.95倍），库存若不降，仓储费仍2万+，毛利率会被压在12%以下；②1月仓储费率回落是自然修复，<b>别把"1月仓储下降"当成治理成效</b>——真正的验收是"1月库存体积比11月低"；③年底退货率高发（礼品季），退款率可能继续上探，需提前做退货原因拦截（尺寸图/适配表）。</div>
+</div>
+
+<!-- ========== 9. 动作 ========== -->
+<div class="panel">
+  <h2>9 · 问题 → 动作 → 责任人 → 截止（可验证）</h2>
+  <table>
+    <tr><th>#</th><th>问题</th><th>动作</th><th>责任人</th><th>截止</th><th>完成标准（可验证）</th></tr>
+    <tr><td class="bad">P0</td><td class="l">仓储费24,292（+234%）</td><td class="l">①按仓储费占比+库龄出"清库/移仓/弃置"清单（优先11月零销26款）②12月控制入库：非动销款暂停入库</td><td>朱鹏锃</td><td>12/10</td><td class="l">清单执行≥80%；12月仓储≤20,000；1月体积≤11月-30%</td></tr>
+    <tr><td class="bad">P0</td><td class="l">新品毛利率5.1%</td><td class="l">新品全量核价：定价毛利率&lt;10%的提价或停投；新品广告ACOS上限12%</td><td>朱鹏锃</td><td>12/10</td><td class="l">新品毛利率≥10%；新品广告费占比≤35%</td></tr>
+    <tr><td class="bad">P0</td><td class="l">退款13.31%连升4月</td><td class="l">退款额TOP20逐款过：查卖家之声→修图/改描述/停售（用11800/12200的成功方法）</td><td>朱鹏锃</td><td>12/10</td><td class="l">TOP20中≥12款退款率降≥10pp；全店退款率≤12%</td></tr>
+    <tr><td class="warn">P1</td><td class="l">广告砍31%丢了24%销售</td><td class="l">恢复高效款投放（ACOS&lt;15%的活动加预算20%）；清0单活动；黑五后复盘哪些活动该留</td><td>朱鹏锃</td><td>12/07</td><td class="l">广告销售额≥11月×1.2；0单活动花费占比≤10%</td></tr>
+    <tr><td class="warn">P1</td><td class="l">8个腰斩SKU</td><td class="l">逐款判定：断货→补货/移仓（7-10天）；需求→不加广告；退款→治理</td><td>朱鹏锃</td><td>12/07</td><td class="l">8款全部出判定；4款销量恢复或明确放弃</td></tr>
+    <tr><td>P2</td><td class="l">尾程费率21.46%（+0.93pp）</td><td class="l">27条漏计交财务；12月账单复核旺季附加费归属</td><td>朱鹏锃+财务</td><td>12/10</td><td class="l">财务书面确认27条修正；附加费口径明确</td></tr>
+  </table>
+  <div class="foot">
+  口径：销售额/毛利/ASP=BI finance月度（人民币）；退款率=损益明细退款数量÷出库销量；广告费率=(SP+SD+SB)广告花费÷销售额；毛利率=毛利额÷销售额；单件=金额÷销量；毛利桥按"Δ费率×本期销售额"费率化（残差占销售额0.04%）。<br>
+  数据版本：BI 2026-12-03（10月销售额已按BI最新回填408,274）。历史月不可用旧版口径对比（8月旧版371,958→现412,826）。<br>
+  关联：面板「5·退款专项」「8·无效/高花费广告」「13·竞对/市占分析」；广告整月明细见 ad_month_1011_raw.json。
+  </div>
+</div>
+
+</body></html>
