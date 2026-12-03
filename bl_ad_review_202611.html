@@ -51,7 +51,7 @@ ul{margin:4px 0 4px 20px;font-size:12.5px}li{margin:3px 0}
   </div>
   <h3>三个关键判断（按严重程度排序）</h3>
   <div class="j1"><b>① 核心问题：出价虚高，无效流量在结构性变多。</b>手动-广泛(BR)是全场唯一<b>CPC上涨</b>的类型（$1.12→$1.27，+13%），而它占了65%的花费、ACOS最差（15.9%）。单活动抽查：B0D8J3HXQ5（04300）的 <b>2019 k900 blower motor——bid $0.70、default_bid $0.50、实际CPC $1.63（出价的2.3倍）</b>，动态竞价"提高和降低"+广告位加价叠加把冷门词推到了热门词的价格。全店<b>412个活动日预算都是$8</b>（统一模板），出价、预算、加价三层都"一刀切"。</div>
-  <div class="j1"><b>② 冷门车型在持续烧钱：66个词 / $270.60 / 占11月花费14.7%，全部0单。</b>CPC $1.24-1.72（是整体$0.71的1.7-2.4倍），车型全是停产/小众车系（K900/G90/Entourage/Stinger/Forte Koup/Veracruz/Mariner/Park Avenue/Tribeca/Venue/G5/Ion）。而且分两种浪费：<b>IS 100%+0单</b>（买到TOP位转化不了，该查listing而不是加钱）、<b>IS&lt;10%+CPC高</b>（钱花在低质量位置，该直接否词/降bid）。这类词只要活动还在跑，每个月都会再烧一遍。</div>
+  <div class="j1"><b>② 0单车型词在持续烧钱：325个词 / $626.78 / 占11月花费34.1%，全部0单。</b>按<b>VIO保有量</b>校验分三档：<b>A真冷门(&lt;5万辆) 42词/$108.69</b>（K900 743辆、XJR 757辆、ELR 2,450…）→<b>直接否词</b>；<b>B中等(5-20万) 69词/$151.28</b>→降bid+查listing；<b>C大盘(&gt;20万) 213词/$364.21（58%）</b>（CR-V 983万、Yukon 244万、Santa Fe 176万…）→<b>不能否词</b>，这是"有流量没转化"，该查listing/价格/评分。<b>上一版我用车型词典判冷门、误把CX-5/Santa Fe/Sportage当冷门，VIO校验后已修正</b>——真正的浪费大头是大盘车0转化，不是车太少。</div>
   <div class="j1"><b>③ 预算结构反着来：效率最差的手动拿72%，效率最好的自动只拿21%且被砍最多。</b>手动ACOS 15.0%/CPC$1.21 vs 自动ACOS 8.9%/CPC$0.77——自动每$1产出$11.2，手动只有$6.7。11月调整方向却是"砍自动28%~57%（LS -57%、CL -50%、MIXS -28%），手动只砍32%"——<b>这解释了为什么ACOS改善有限、销售却掉23%</b>：砍掉的是高效流量，留下的是低效流量。</div>
 <!-- ========== 1. 总览漏斗<!-- ========== 1. 总览漏斗 ========== -->
 <div class="panel">
@@ -128,26 +128,33 @@ ul{margin:4px 0 4px 20px;font-size:12.5px}li{margin:3px 0}
   ②<b>CPC定价"一刀切"</b>：全店412个活动日预算都是$8（93%花费来自$8/天活动），批量工具生成的活动用<b>统一出价+统一预算</b>，冷门词和热门词一个价；<br>
   ③<b>出价 vs 实际扣费（bid vs CPC）</b>：单活动抽查明细——例 B0D8J3HXQ5（04300）的 <b>2019 k900 blower motor：bid $0.70、default_bid $0.50、实际CPC $1.63</b>——<b>实际扣费是出价的2.3倍</b>（动态竞价"提高和降低"+广告位加价叠加），冷门词付了热门词的钱；<br>
   ④<b>TOP位展示份额（IS）两极</b>：有的词IS 100%（如2020 yukon、2005 accent——已买到TOP位仍0单），有的词IS 0.1%~2%（如2011 mariner 0.1%、2023 venue 0.4%、2019 k900 2.1%——<b>钱花了连TOP位都上不去</b>）——同一套出价策略，两类词两种浪费。</div>
-  <h3>2.5 冷门车型无效流量（11月，66个词 / $270.60 / 占总花费14.7%）</h3>
+  <h3>2.5 0单车型词与无效流量（VIO保有量校验后，重大修正）</h3>
+  <div class="tip">0单车型词全量 <b>325个 / $626.78</b>（占11月花费34.1%）；按 <b>VIO保有量</b>（spu-yym-vio-detail，按make/model聚合843行）分档：<b>A真冷门&lt;5万辆 42词/$108.69</b> · <b>B中等5-20万 69词/$151.28</b> · <b>C大盘&gt;20万 213词/$364.21（58%）</b>。</div>
   <table>
-    <tr><th>车型词</th><th>花费</th><th>CPC</th><th>点击</th><th>TOP位IS</th><th>订单</th><th>浪费类型</th></tr>
-    <tr><td class="l">2019 k900 blower motor</td><td>$11.43</td><td class="bad">$1.63</td><td>7</td><td class="bad">2.1%</td><td>0</td><td class="l">买了位置外的流量</td></tr>
-    <tr><td class="l">2022 g90 blower motor</td><td>$11.12</td><td class="bad">$1.59</td><td>7</td><td>50.0%</td><td>0</td><td class="l">有位置无转化</td></tr>
-    <tr><td class="l">2008 entourage blower motor</td><td>$9.69</td><td class="bad">$1.62</td><td>6</td><td>33.3%</td><td>0</td><td class="l">有位置无转化</td></tr>
-    <tr><td class="l">2018 sportage blower motor</td><td>$8.82</td><td>$1.26</td><td>7</td><td>50.0%</td><td>0</td><td class="l">有位置无转化</td></tr>
-    <tr><td class="l">2020 yukon blower motor</td><td>$7.78</td><td>$1.30</td><td>6</td><td class="bad">100%</td><td>0</td><td class="l"><b>买满TOP位仍0单</b></td></tr>
-    <tr><td class="l">2011 santa fe blower motor</td><td>$7.66</td><td>$1.28</td><td>6</td><td>62.5%</td><td>0</td><td class="l">有位置无转化</td></tr>
-    <tr><td class="l">2023 ridgeline blower motor</td><td>$7.44</td><td>$1.24</td><td>6</td><td class="bad">0.5%</td><td>0</td><td class="l">买了位置外的流量</td></tr>
-    <tr><td class="l">2020 stinger blower motor</td><td>$6.88</td><td class="bad">$1.72</td><td>4</td><td>40.0%</td><td>0</td><td class="l"><b>CPC最高</b></td></tr>
-    <tr><td class="l">2014 forte koup blower motor</td><td>$6.74</td><td class="bad">$1.69</td><td>4</td><td>10.5%</td><td>0</td><td class="l">位置差+无转化</td></tr>
-    <tr><td class="l">2009 veracruz blower motor</td><td>$6.46</td><td class="bad">$1.62</td><td>4</td><td class="bad">0.9%</td><td>0</td><td class="l">买了位置外的流量</td></tr>
-    <tr><td class="l">2011 mariner blower motor</td><td>$6.08</td><td class="bad">$1.52</td><td>4</td><td class="bad">0.1%</td><td>0</td><td class="l">买了位置外的流量</td></tr>
-    <tr><td class="l">2005 accent blower motor</td><td>$6.00</td><td class="bad">$1.50</td><td>4</td><td class="bad">100%</td><td>0</td><td class="l"><b>买满TOP位仍0单</b></td></tr>
-    <tr><td class="l">2004 park avenue blower motor</td><td>$5.73</td><td>$1.43</td><td>4</td><td>33.3%</td><td>0</td><td class="l">有位置无转化</td></tr>
-    <tr><td class="l">2009 tribeca blower motor</td><td>$5.02</td><td class="bad">$1.67</td><td>3</td><td>6.2%</td><td>0</td><td class="l">位置差+无转化</td></tr>
-    <tr><td class="l">…另52个词</td><td>$164</td><td>$1.2-1.7</td><td>—</td><td>—</td><td>0</td><td class="l">同一模式</td></tr>
+    <tr><th>VIO分档</th><th>词数</th><th>花费</th><th>代表车型（VIO保有量）</th><th>该怎么处理</th></tr>
+    <tr><td class="l"><b>A 真冷门（&lt;5万辆）</b></td><td>42</td><td>$108.69</td><td class="l">K900 <b>743辆</b>、XJR <b>757辆</b>、ELR 2,450、Sprinter 3500XD 3,829、Insight 3,651、Saab 9-5 4,736、540i 10,328、G90 13,477、Entourage 21,739、Forte Koup 42,690</td><td class="l"><b>否词</b>（车太少，怎么投都不回本）</td></tr>
+    <tr><td class="l">B 中等（5-20万辆）</td><td>69</td><td>$151.28</td><td class="l">G80 5.5万、Stinger 7.4万、Veracruz 8.7万、Mariner 7.1万、Tribeca 8.2万、Azera 6.6万、Venue 15.9万、Ion 13.6万</td><td class="l">bid降到$0.35+<b>查listing</b></td></tr>
+    <tr><td class="l"><b>C 大盘（&gt;20万辆）</b></td><td>213</td><td><b>$364.21</b></td><td class="l"><b>CR-V 983万</b>、Yukon 244万、Santa Fe 176万、Traverse 212万、Transit-250 110万、Avalon 105万、Sportage 71万、Sedona 45万、Accent 35万</td><td class="l"><b>不能否词</b>！有流量没转化=listing/价格/评分问题，<b>查listing+bid降50%</b></td></tr>
   </table>
-  <div class="errbox"><b>冷门车型=结构性无效花费，不是偶发。</b>66个词合计<b>$270.60（占11月花费14.7%）</b>，CPC $1.24-1.72（是整体$0.71的1.7-2.4倍），全部0单。这些车型的共同点：<b>停产/小众车系</b>（K900旗舰、G90、Entourage MPV、Stinger、Forte Koup双门、Veracruz停产SUV、Mariner水星、Park Avenue老别克、Tribeca斯巴鲁停产、Venue小型车、G5庞蒂亚克、Ion土星）。<b>两类浪费：</b>①<b>IS 100%+0单</b>=钱足够买到TOP位但产品转化不了（价格/listing/退款率）——应查listing而非加钱；②<b>IS&lt;10%+CPC&gt;1.2</b>=出价不足以拿TOP位，钱花在商品页/其余位置的低质量点击——应<b>直接否词或降bid到$0.3以下</b>，不必硬抢。</div>
+  <div class="errbox"><b>我这版做了一个重要修正：</b>上一版用"停产/小众车型词典+0单+高CPC"判冷门，<b>没用VIO</b>，结果把 CX-5（<b>250万辆</b>）、Santa Fe（176万）、Sportage（71万）、Accent（35万）、Sedona（45万）全误判成"冷门"——它们是大盘车，0单原因是<b>listing/价格/转化</b>，不是车少。<br>
+  <b>VIO校验后真正的浪费结构变了：</b>①真冷门只有42词/$109（可一刀否掉）；②<b>58%的0单花费（$364/213词）花在大盘车型上</b>——这是更大的问题：最好的流量机会没有转化，<b>该做的是查listing（标题75字符/五点适配/主图/价格/评分），而不是调广告</b>。</div>
+  <h3>2.5b 真冷门（A档）TOP12 明细</h3>
+  <table>
+    <tr><th>车型词</th><th>品牌</th><th>VIO保有量</th><th>11月花费</th><th>CPC</th><th>bid</th><th>订单</th><th>TOP位IS</th></tr>
+    <tr><td class="l">2019 k900 blower motor</td><td>Kia</td><td class="bad">743</td><td>$11.43</td><td class="bad">$1.63</td><td>$0.70</td><td>0</td><td>2.1%</td></tr>
+    <tr><td class="l">2022 g90 blower motor</td><td>Genesis</td><td>13,477</td><td>$11.12</td><td>$1.59</td><td>$0.70</td><td>0</td><td>50%</td></tr>
+    <tr><td class="l">2008 entourage blower motor</td><td>Hyundai</td><td>21,739</td><td>$9.69</td><td>$1.62</td><td>$1.44</td><td>0</td><td>33%</td></tr>
+    <tr><td class="l">2014 forte koup blower motor</td><td>Kia</td><td>42,690</td><td>$6.74</td><td>$1.69</td><td>$1.50</td><td>0</td><td>10.5%</td></tr>
+    <tr><td class="l">2014 xjr blower motor</td><td>Jaguar</td><td class="bad">757</td><td>$3.44</td><td>$1.72</td><td>$1.50</td><td>0</td><td>2.9%</td></tr>
+    <tr><td class="l">2015 forte5 blower motor</td><td>Kia</td><td>40,427</td><td>$3.37</td><td>$1.69</td><td>$1.50</td><td>0</td><td>—</td></tr>
+    <tr><td class="l">2005 terraza blower motor</td><td>Buick</td><td>28,442</td><td>$3.11</td><td>$1.56</td><td>$1.36</td><td>0</td><td>—</td></tr>
+    <tr><td class="l">2006 f-550 super duty blower motor</td><td>Ford</td><td>14,381</td><td>$3.04</td><td>$1.52</td><td>$1.36</td><td>0</td><td>—</td></tr>
+    <tr><td class="l">2011 tribute blower motor</td><td>Mazda</td><td>32,343</td><td>$3.02</td><td>$1.01</td><td>$1.24</td><td>0</td><td>—</td></tr>
+    <tr><td class="l">2014 elr blower motor</td><td>Cadillac</td><td class="bad">2,450</td><td>$2.96</td><td>$1.48</td><td>$1.24</td><td>0</td><td>—</td></tr>
+    <tr><td class="l">2022 grand cherokee wk blower motor</td><td>Jeep</td><td>40,822</td><td>$2.59</td><td>$1.30</td><td>$1.13</td><td>0</td><td>—</td></tr>
+    <tr><td class="l">2011 hs250h blower motor</td><td>Lexus</td><td>16,233</td><td>$2.52</td><td>$1.26</td><td>$1.24</td><td>0</td><td>—</td></tr>
+    <tr><td class="l">…另30个A档词</td><td>—</td><td>&lt;5万</td><td>$47</td><td>$1.2-1.7</td><td>—</td><td>0</td><td>—</td></tr>
+  </table>
   <h3>2.6 竞价策略与预算</h3>
   <table>
     <tr><th>策略</th><th>10月花费/销售/ACOS</th><th>11月花费/销售/ACOS</th><th>说明</th></tr>
@@ -369,7 +376,7 @@ ul{margin:4px 0 4px 20px;font-size:12.5px}li{margin:3px 0}
   <div class="errbox">
   <ol>
     <li><b>出价虚高（第一问题）：批量活动统一出价+动态竞价"提高和降低"+广告位加价叠加，冷门词实际CPC达到出价的2.3倍。</b>证据：K900词 bid $0.70 → 实际CPC $1.63；手动BR整体CPC $1.27（唯一上涨的类型）、ACOS 15.9%；全店412个活动日预算统一$8。<b>正确做法：①批量活动按词分层出价（热门词$0.8-1.2、冷门词$0.25-0.4），不搞$0.70一刀切；②"提高和降低"只留给已验证的高转化活动，冷门车型词一律"只降低"或固定竞价；③冷门词广告位加价=0。</b></li>
-    <li><b>冷门车型持续烧钱：66个词/$270.6/占花费14.7%/全部0单，且分两类浪费（IS 100%买满TOP位仍0单 vs IS&lt;10%钱花在位置外）。</b>这些车系（K900/G90/Entourage/Stinger/Forte Koup/Veracruz/Mariner/Park Avenue/Tribeca/Venue/G5/Ion）保有量极小、停产多年，开高广告=纯烧钱。<b>正确做法：停车系前先用VIO/保有量数据核一遍（保有量&lt;2万台/年的车系直接否词），每月10号固定跑"0单高CPC车型词"清单→否词→台账。</b></li>
+    <li><b>车型投放没有VIO/保有量门槛：0单车型词325个/$626.78（占花费34.1%）。</b>VIO校验后：真冷门（&lt;5万辆）仅42词/$108.69（K900 743辆、XJR 757辆、ELR 2,450——开了高广告纯烧钱）；<b>58%的0单花费（$364）在≥20万辆的大盘车上（CR-V/Yukon/Santa Fe/Sportage）——这是"有流量没转化"，问题在listing/价格/评分</b>。<b>正确做法：①建组前查VIO，&lt;5万辆不建组/直接否词；②大盘车0单不是广告问题，查listing（标题75字符/五点适配/主图/价格/评分）；③每月10号固定跑"0单车型词×VIO"清单。</b></li>
     <li><b>广告类型没有分层管理：六大类型（手动BR/手动MIXS/手动PH/自动MIXS/自动LS/自动CL）没有独立的预算与考核，混在一个池子里看总ACOS。</b>结果：手动BR（ACOS 15.9%）吃掉65%预算，自动CL（ACOS 6.6%/CVR 30.1%）被砍50%。<b>正确做法：按类型设"预算上限+ACOS目标"（如手动BR≤14%、自动CL≤8%），每月按类型复盘加减预算，不按"总花费"一刀切。</b></li>
     <li><b>砍量砍到高效款：三款ACOS 7-10%的高效款（PRF7R/HZXHWS/LVC687）10月明确建议回补，11月没执行，销售合计-53%。</b><b>正确做法：砍量清单按ACOS排序，高效款进"加预算"名单；复盘动作表带执行人/执行日。</b></li>
     <li><b>停投清单误杀8条ACOS≤25%的活动（含ACOS 11%的B0H6PMJJX2）。</b><b>正确做法：停投前先按ACOS排序，25%以下进观察、不进停投；清单人工过一遍。</b></li>
