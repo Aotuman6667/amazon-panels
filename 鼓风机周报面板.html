@@ -541,7 +541,7 @@ tr:nth-child(even) td{background:#f5f7fb;}
   <div id="rf1-cards" style="display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 12px"></div>
 
 
-  <h4 style="margin:18px 0 6px;padding:7px 12px;border-radius:6px;font-size:12.5px;background:#E8F0F8;border-left:4px solid #2E75B6;color:#1F4E79">（1）已更换白底图 SKU（71 个 · 逐周退款率 W50→W46 + 近2周对比 + 月维度两段对比）</h4>
+  <h4 style="margin:18px 0 6px;padding:7px 12px;border-radius:6px;font-size:12.5px;background:#E8F0F8;border-left:4px solid #2E75B6;color:#1F4E79">（1）已更换白底图 SKU（71 个 · 逐周退款率 W50→W47 + 近2周对比 + 月维度两段对比）</h4>
   <div class="note" style="margin:0 0 6px;font-size:10.5px;padding:6px 10px;border-radius:6px;background:#F0F5FA;color:#555"><b>看表方法</b>：周退款率<b>从最新一周 W50 往左看</b>（W50 → W49 → W48 → W47），左边是现在、右边是过去。<br>· <b>「近2周对比」</b>＝W50 减 W49 的百分点差：<b style="color:#C00000">红色=上涨（恶化）</b>，<b style="color:#333">黑色=下降（好转）</b>，「-」= 有一周没销量算不出。<br>· <b>月维度对比</b> = 2026/10/08 ~ 2026/11/06 vs 2026/11/07 ~ 2026/12/06 两段各约 1 个月，看换图的<b>中期效果</b>（周维度噪声大，月维度更稳）<br>· <b>四周一路降</b> = 换图见效，保持观察<br>· <b>四周一直高</b> = 图不是主因，差的是适配说明/五点/包装<br>· <b>忽高忽低</b> = 小样本波动，看下周确认，别急着下结论<br><b>口径</b>：周退款率 = 该周退款件数 ÷ 该周出库销量（BI 损益周×SKU，多链接按SKU合计）；<b>只有 &gt;10% 标红</b>，10% 及以下统一黑色；「-」= 该周无销量。<br><b>数据</b>：BI 损益 W47-W50（W50=12/6-12/12 已完整）＋ ERP 库存 12/16 ＋ 你给的 71 个换图 SKU 清单。<br><span style="color:#888">排序＝近4周退款件数降序（影响面优先，避免"1单退1=100%"小样本霸榜）。</span></div>
   <div id="rf1-white-x" style="margin:6px 0 14px"></div>
 
@@ -940,7 +940,7 @@ const conclHtml=
   <br><b>【P1 本周内】</b><span class="p1">① 广告：花费5周 ¥${Math.round(D.spend[0]).toLocaleString()}→¥${Math.round(D.spend[4]).toLocaleString()}（${D.spend[0]?(D.spend[4]>D.spend[0]?'净升':'净降')+Math.abs((D.spend[4]-D.spend[0])/D.spend[0]*100).toFixed(0)+'%':'-'}），≈$${Math.round(D.spend[0]/FX)}→$${Math.round(D.spend[4]/FX)}；ACOS ${K.acos}（${K.acos_d}）尚可控，但广告CVR ${K.ad_cvr}（环比${K.ad_cvr_d}，${K.ad_cvr_d&&K.ad_cvr_d.indexOf('-')===0?'下滑需盯':'回升'}）——5周点击 ${num(D.clicks?D.clicks[0]:0)}→${num(D.clicks?D.clicks[D.clicks.length-1]:0)}（${D.clicks&&D.clicks[0]?((D.clicks[D.clicks.length-1]-D.clicks[0])/D.clicks[0]*100>=0?'+':'')+((D.clicks[D.clicks.length-1]-D.clicks[0])/D.clicks[0]*100).toFixed(0)+'%':'-'}）vs 广告单 ${D.adq[0]}→${D.adq[D.adq.length-1]}（${D.adq[0]?((D.adq[D.adq.length-1]-D.adq[0])/D.adq[0]*100>=0?'+':'')+((D.adq[D.adq.length-1]-D.adq[0])/D.adq[0]*100).toFixed(0)+'%':'-'}）：对CVR<8%的搜索词加否定、ACOS>20% campaign降bid 20-30%；② 美系捆绑退款${BD.us.rf===null?'-':BD.us.rf.toFixed(1)+'%'}对应ASIN差评/适配描述核查；③ 新品未动销${NM.nosold}个SKU——新品广告覆盖检查（未动销清单中FBA有货的先开广告）。</span>
   <br><b>【P2 两周内】</b><span class="p2">① 老品listing质量整改（高退款老品五点/图片/适配表更新）；② 新品动销率${NM.rate.toFixed(1)}%${NM.rate>=95?'（已达标，保持）':NM.rate>=90?'（良好，目标95%）':'（低于90%，需提升）'}，未动销${NM.nosold}个SKU按FBA库存分梯次推（有货先开广告+改主图）；③ 库存到货后按库销比重排补货优先级；④ 竞价策略：CPC ¥${D.cpc5[4]}（≈$${(D.cpc5[4]/FX).toFixed(2)}）周环比${D.cpc5[3]===null?'-':((D.cpc5[4]-D.cpc5[3])/D.cpc5[3]*100>=0?'+':'')+((D.cpc5[4]-D.cpc5[3])/D.cpc5[3]*100).toFixed(0)+'%'}，主力词竞价结构优化。</span>
   <br><b>【P3 持续观察】</b><span class="p3">① 广告转化率周趋势（连续2周下滑才动作）；② 新品老品毛利率差收窄情况；③ 退款率月度趋势；④ 竞品价格/BSR变化。</span>`;
-// RULE_WK4CMP ===== 近4周周环比对比（W50→W46 最新在左）=====
+// RULE_WK4CMP ===== 近4周周环比对比（W50→W47 最新在左）=====
 (function(){
  var host=document.getElementById('wk4cmp'); if(!host){return;}
  var nv=function(v){ return (v===null||v===undefined||(typeof v==='number'&&isNaN(v)))?null:(isNaN(Number(v))?null:Number(v)); };
@@ -1140,7 +1140,7 @@ $('concl').innerHTML=conclHtml;
    var gmR = o.amt? (o.gm/o.amt*100) : null;
    var last = (w===WK[WK.length-1]);
    var st = last? ' style="background:#eef6ff;font-weight:700"' : '';
-   h+='<tr'+st+'><td><b>'+w+'</b></td>'
+   h+='<tr'+st+'><td><b>W'+String(w).slice(4)+'</b></td>'
     +'<td><b>$'+(a.usd?a.usd.toFixed(2):'-')+'</b></td>'
     +'<td'+(a.sim&&a.usd?(Math.abs(a.sim-a.usd)>0.3?' class="bad"':'')+'':'')+'>'+(a.sim?'$'+a.sim.toFixed(2):'-')+'</td>'
     +'<td>'+(a.n_sku||'-')+'</td><td>'+(o.qty||'-')+'</td>'
