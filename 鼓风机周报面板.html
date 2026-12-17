@@ -1571,9 +1571,65 @@ $('concl').innerHTML=conclHtml;
  // Q5 已移到「视图2 · 产品等级分类」首端（用户要求），这里不再重复渲染
  var _gq5=document.getElementById('gr-q5');
  if(_gq5){ _gq5.innerHTML=nq5; }
+
+  // ============ Q9 PT（PHILTOP）推广运营方案：如何彻底区分 KAX 与 PT 的推广促销 ============
+  const nqPT=(function(){
+   var PS=D.pt_ship||{}, PM=PS.meta||{}, PV=D.pt_views||{}, V3=((PV.v3||{}).meta||{}), V8=((PV.v8||{}).meta||{});
+   var KW=((D.kw||{}).summary)||{}, kp=D.kpi||{};
+   var n1=PM.n1||0, n2=PM.n2||0, can=V3.can_ship||0, loc=V3.loc||0, ovs=V3.ovs||0, ovt=V3.ovs_t||0;
+   var pt30=PM.pt30_1||0, kwN=KW.n||0, nHar=KW.n_harvest||0, ptKw=V8.n_kw||0;
+   var b1=PS.b1||[], gms=b1.map(function(x){return (typeof x.gm_price==='number')?x.gm_price:null;}).filter(function(v){return v!==null;});
+   var gmAvg=gms.length? (gms.reduce(function(a,b){return a+b;},0)/gms.length*100).toFixed(0) : '-';
+   var gmMin=gms.length? (Math.min.apply(null,gms)*100).toFixed(0) : '-';
+   var h='';
+   h+='<b style="color:#7030A0">Q9 PT（PHILTOP）推广运营方案 —— 如何彻底区分 KAX 与 PT 的推广促销</b>';
+   h+='<br><b>【为什么必须先分开】</b>PT 与 KAX 是同一批 SKU、同一个 OE 号（'+(n1+n2)+' 个 SKU 同款），在同一站点、同一批搜索词、同一批车型客群里卖。同词竞价＝自己抬自己的 CPC；同折扣＝互相压价；同文案＝买家比价后两边都不买。KAX 现在 W50 毛利率 '+(kp.gm||'-')+'、ACOS '+(kp.acos||'-')+'，已经没有余量再被内耗吃一口。<b>原则一句话：同款不同路——流量口、价格锚、话术三样全部分开。</b>';
+   h+='<br><b>【PT 现状（上架前）】</b>首批 '+n1+' 个 SKU 已建链接、第二批 '+n2+' 个待建；可发库存 '+can.toLocaleString()+' 件（本地 '+loc.toLocaleString()+' + 海外 '+ovs.toLocaleString()+'，含在途 '+ovt.toLocaleString()+'）；首批 30 天预估 '+pt30+' 件；定价＝KAX 同款×0.9，首批 '+n1+' 个 SKU 定价毛利率均值 '+gmAvg+'%（最低 '+gmMin+'%）。';
+   // 对照表
+   var rows=[
+    ['<b>角色定位</b>','主品牌 / 价格锚 / 质量标杆','挑战者 / 省钱替代'],
+    ['<b>目标客群</b>','要原厂级品质、对价格不敏感','比价型、价格敏感的新客'],
+    ['<b>广告词库</b>','品类大词 + 核心车型词 + 品牌词 KAX','长尾车型词 / 年份长尾 / OE·零件号词 / 拼写变体'],
+    ['<b>匹配方式</b>','Exact / Phrase 收割','Auto / Broad 探量 → Phrase 长尾'],
+    ['<b>出价</b>','维持现有水位，不跟着 PT 动','≤ KAX 同词 70%，且 ≤ 1年CPC基准，不抢首页顶部'],
+    ['<b>促销方式</b>','≤5% 券为主，大促专属（BD/Coupon）','90 折写进常态价 + Prime专享 / 10-15% 券（只在冲排名时开）'],
+    ['<b>促销档期</b>','Prime Day / 黑五网一','淡季（1-3月、9-10月）与日常清库'],
+    ['<b>卖点文案</b>','OEM-Quality / Direct Fit / 静音 / 耐久','Budget Replacement / 省多少钱 / 易安装 / 退换政策'],
+    ['<b>视觉色系</b>','蓝色系（KAX 统一）','橙色系（PT 统一）'],
+   ];
+   var tbl='<table style="margin:8px 0"><tr><th style="width:88px">维度</th><th>KAX（主品牌）</th><th>PT · PHILTOP（挑战者）</th></tr>';
+   rows.forEach(function(r){ tbl+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'; });
+   tbl+='</table>';
+   h+=tbl;
+   h+='<br><b>【一、定位切割（先定角色，其它都是它的延伸）】</b>KAX 守「原厂级品质」：拿品类大词、品牌词、已经跑通的核心车型词，维持现价不做大力度直降；PT 拿「省钱一样用」：只在大牌拿不到的位置切——长尾车型词、年份长尾、OE/零件号词、拼写变体。<b>同一条搜索词上，两个品牌不许同时抢。</b>';
+   h+='<br><b>【二、广告切割（六条硬规则）】</b>① <b>结构分开</b>：PT 单独一个 Portfolio，活动命名统一前缀 PT-；KAX 保留现有「朱鹏锃-鼓风机-…」命名，两边不混投同一活动。';
+   h+='② <b>词库切三档</b>：把现有 '+kwN+' 个搜索词按 KAX 的 ACOS/CVR 分档——<b>一档</b>（KAX 已高效：'+nHar+' 个收割词 + 全部 KAX 品牌词）<b>PT 必须全部 negative exact，一个都不许碰</b>；<b>二档</b>（KAX 有曝光没单的）给 PT 试水；<b>三档</b>（KAX 完全没曝光的长尾车型/年份/OE 号词）是 PT 主战场。';
+   h+='③ <b>匹配方式反着来</b>：KAX 用 Exact/Phrase 收割；PT 先用 Auto/Broad 探量，跑出词再收进 Phrase。';
+   h+='④ <b>出价封顶</b>：PT 同词 bid ≤ KAX 的 70%，且不超过 1 年 CPC 基准（$0.742 / ¥4.97），首页顶部广告位不加价。';
+   h+='⑤ <b>预算与节奏</b>：PT 起步小额（每个活动 $8-10/天，先只开 3 个活动：Auto / Phrase长尾 / Exact试水），连续 2 周 ACOS<25% 且 CVR>10% 才放量；<b>PT 的预算是增量，不从 KAX 里切</b>。';
+   h+='⑥ <b>品牌词互斥</b>：KAX 守 kax / kax blower motor 等品牌词；PT 不投任何含 kax 的词，并在 PT 活动里把 kax 否掉。';
+   h+='<br><b>【三、促销切割（不能一起打，要错峰打）】</b>① <b>价格机制分开</b>：KAX 靠品质定价、不打折；PT 把「90 折」直接写进常态价——<b>PT 常态就比 KAX 低 10%，所以平时不需要再堆券</b>。';
+   h+='② <b>券型分开</b>：KAX 只留 ≤5% Coupon 维持转化；PT 用 Prime 专享折扣 / 10-15% 券，<b>只在冲排名或清库存的窗口开</b>。';
+   h+='③ <b>日历错峰</b>：大促（Prime Day / 黑五网一）KAX 拿主位加码，PT 只做常规券、<b>不同期上 BD</b>；淡季（1-3 月、9-10 月）反过来由 PT 做 deal / 清库，KAX 不跟。';
+   h+='④ <b>红线约束</b>：PT 折后价必须 ≥ 红线价（毛利率 3% 的底价，红线价表 204 个 SKU 有值）；同 SKU 两品牌同一周的总折扣差要 ≥5pp，不能看起来一模一样。';
+   h+='<br><b>【四、卖点文案切割（买家看到的要像两个品牌，不能像两个价格）】</b>① <b>标题</b>：KAX＝「OE号 + 车型年款 + 品质词」，PT＝「OE号 + 车型年款 + 性价比词」；<b>两品牌标题不许逐字相似</b>（防被 Amazon 判同一 listing）。';
+   h+='② <b>五点</b>：KAX 只讲 3 件事——用料/耐久测试/风量静音 + 质保；PT 讲另外 3 件事——一样适配省多少、发货与安装指引、退换政策（都按你能兑现的条款写）。';
+   h+='③ <b>视觉</b>：两品牌主图/A+ 必须分色系（KAX 蓝、PT 橙）、分角标，7 张图里至少 3 张不同（尺寸图、安装图、剖面图各换侧重），<b>不许同一张图直接复用</b>。';
+   h+='④ <b>红线</b>：PT 文案不能出现 KAX 品牌名、不能写 same as KAX 或 OEM 原厂等不实表述；两边互不点名。';
+   h+='⑤ <b>埋词也必须分开</b>：现在视图8 的 PT 埋词 '+ptKw+' 个词，直接抄的就是 KAX 的收割词——<b>这是最典型的自己打自己</b>，要换成从 '+kwN+' 词里剔掉一档词之后的长尾池。';
+   h+='<br><b>【五、怎么盯有没有内耗（每周查 4 个数，超线就收）】</b>① 同一个关键词两品牌都有曝光的占比 <b>目标 <10%</b>，超了就给 PT 加否词；';
+   h+='② <b>两品牌同款合计毛利</b>：只要比「只投 KAX」时更高就继续，说明是增量不是分流；';
+   h+='③ PT 单量 ÷ 同款 KAX 单量：<b>超过 30% 且 KAX 同期掉量</b> → 收 PT 预算回 KAX；';
+   h+='④ KAX 品牌词有没有被 PT 抢；PT 自己的品牌词搜索量有没有起来（衡量品牌有没有站住）。';
+   h+='<br><b>【六、落地节奏】</b><b>本周（上架前）</b>：① 建 PT 专属 Portfolio + 命名规范；② 把 '+nHar+' 个收割词 + 全部 KAX 品牌词灌进 PT 否定精确；③ PT 埋词换成长尾池（重算）；④ 定 PT 常态价（KAX×0.9，逐个核红线价）+ 券额度；⑤ 出 KAX / PT 两套文案模板（标题、五点、A+ 主张各一套）。';
+   h+='<b>第 1 周</b>：首批 '+n1+' 个链接先开 3 个活动（Auto / Phrase长尾 / Exact试水），$8-10/天/活动。<b>第 2-4 周</b>：每周看词级报告 → 收割/否词，达标才放量。<b>前提</b>：第二批 '+n2+' 个 SKU 还没建链接，<b>建一条推一条，不要一次把 '+(n1+n2)+' 个全铺开</b>。';
+   h+='<br><b>【七、要你拍板的 5 件事（决定上面哪几条能落地）】</b>① PT 的质保/售后能不能和 KAX 真的不一样（能差几年）？② PT 包装/配件能不能不同？③ PT 客服是不是独立团队？④ PT 的价格底线（红线价之上还有多少让利空间）？⑤ PT 的定位是吃竞对份额，还是接 KAX 尾部 SKU 清库存——这决定第二批 '+n2+' 个铺不铺。';
+   return h;
+  })();
  $('qweek').innerHTML='<div style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px dashed #e0c090">'+nq1+'</div>'
 
-  +'<div style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px dashed #e0c090">'+nq3+'</div>';
+  +'<div style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px dashed #e0c090">'+nq3+'</div>'
+  +'<div style="margin-bottom:14px;padding-bottom:12px">'+nqPT+'</div>';
  
 })();
 
