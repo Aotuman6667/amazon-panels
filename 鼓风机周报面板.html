@@ -593,8 +593,8 @@ function resizeCharts(){try{document.querySelectorAll('div[id^="ch"]').forEach(e
    H+='<div style="display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 12px">';
    var _nSell=HH.filter(function(r){return (r.fba||0)>0}).length;
    var CARDS=[['互换链接数', HH.length+' 个', '#2E75B6', '日系 3 / 美系车 8'],
-              ['51 销量', f0(totQ)+' 件', (totQ>0?'#00A650':'#C00000'), (totQ>0?(_nSold+' 条出单'):'全部 0 单')],
-              ['近4周合计', f0(_sumQ4)+' 件', (_sumQ4>0?'#2E75B6':'#C00000'), 'W48~51'],
+              ['W51 销量', f0(totQ)+' 件', (totQ>0?'#00A650':'#C00000'), (totQ>0?(_nSold+' 条出单'):'全部 0 单')],
+              ['近4周合计', f0(_sumQ4)+' 件', (_sumQ4>0?'#2E75B6':'#C00000'), 'W48~W51'],
               ['本链接 FBA可用', f0(totFba)+' 件', (totFba>0?'#00A650':'#C00000'), (totFba>0?(_nSell+' 条有货可售'):'全部 0，当前不可售')],
               ['本链接 FBA在途', f0(totOw)+' 件', '#B45309', '到货后才可能开卖'],
               ['原链接 FBA可用', f0(totOav)+' 件', '#00A650', '同SKU老链接各自的库存（未合并）'],
@@ -612,7 +612,7 @@ function resizeCharts(){try{document.querySelectorAll('div[id^="ch"]').forEach(e
     +'按商品编码汇总会得出「整个 SKU 所有链接合计」这种数，两只链接的库存会被合并（例如 24+35=59）。'
     +'<b>本表口径：互换链接只取 B0HH 自己的 MSKU，原链接只取同 SKU 下其它非 B0HH 的 MSKU——各自拉各自的，不合并。</b>'
     +'数据源 = ERP 2026-12-23 快照，按 <code>warehouseSku = 平台sku</code> 精确匹配。</div>';
-   H+='<table style="font-size:11.5px;line-height:1.5"><tr><th rowspan="2" style="text-align:left">互换链接</th><th rowspan="2" style="text-align:left">平台sku</th><th rowspan="2" style="text-align:left">商品编码</th><th rowspan="2" style="text-align:left">类型</th><th rowspan="2" style="padding:5px 8px">51<br><span style="font-weight:400;font-size:9px">销量</span></th><th rowspan="2" style="padding:5px 8px">近4周<br><span style="font-weight:400;font-size:9px">W48~51</span></th><th rowspan="2" style="padding:5px 8px">价格$</th><th colspan="2" style="padding:5px 8px;background:#fdecec">本链接（B0HH）</th><th colspan="3" style="padding:5px 8px;background:#eef6ff">原链接（对照）</th><th rowspan="2" style="padding:5px 8px">状态</th></tr><tr><th style="padding:5px 8px;background:#fdecec">FBA可用</th><th style="padding:5px 8px;background:#fdecec">FBA在途</th><th style="padding:5px 8px;background:#eef6ff">原ASIN</th><th style="padding:5px 8px;background:#eef6ff">FBA可用</th><th style="padding:5px 8px;background:#eef6ff">FBA在途</th></tr>';
+   H+='<table style="font-size:11.5px;line-height:1.5"><tr><th rowspan="2" style="text-align:left">互换链接</th><th rowspan="2" style="text-align:left">平台sku</th><th rowspan="2" style="text-align:left">商品编码</th><th rowspan="2" style="text-align:left">类型</th><th rowspan="2" style="padding:5px 8px">W51<br><span style="font-weight:400;font-size:9px">销量</span></th><th rowspan="2" style="padding:5px 8px">近4周<br><span style="font-weight:400;font-size:9px">W48~W51</span></th><th rowspan="2" style="padding:5px 8px">价格$</th><th colspan="2" style="padding:5px 8px;background:#fdecec">本链接（B0HH）</th><th colspan="3" style="padding:5px 8px;background:#eef6ff">原链接（对照）</th><th rowspan="2" style="padding:5px 8px">状态</th></tr><tr><th style="padding:5px 8px;background:#fdecec">FBA可用</th><th style="padding:5px 8px;background:#fdecec">FBA在途</th><th style="padding:5px 8px;background:#eef6ff">原ASIN</th><th style="padding:5px 8px;background:#eef6ff">FBA可用</th><th style="padding:5px 8px;background:#eef6ff">FBA在途</th></tr>';
    HH.slice().sort(function(a,b){ return (b.fba_t||0)-(a.fba_t||0); }).forEach(function(r){
      var st='';
      if((r.fba||0)>0) st='<span class="up">可售</span>';
@@ -641,13 +641,13 @@ function resizeCharts(){try{document.querySelectorAll('div[id^="ch"]').forEach(e
    var _sellTxt = (totFba>0)
      ? ('本链接 <b>FBA 可用 '+f0(totFba)+' 件</b>（'+_nSell+' 条有货：' + HH.filter(function(r){return (r.fba||0)>0}).map(function(r){return r.asin.slice(-4)+' '+r.fba+'件'}).join('、') + '），其余在途 '+f0(totOw)+' 件')
      : ('本链接 <b>FBA 可用 0 件——现在一条都卖不了</b>，只有 <b>'+f0(totOw)+' 件在途</b>（到货上架后才可能开卖）');
-   H+='<div class="warnbox" style="margin-top:8px;line-height:1.9"><b>结论（按平台sku 分别拉取，已修正）</b>：'+HH.length+' 条互换链接 <b>51 共 '+f0(totQ)+' 单</b>'+(totQ===0?'（<b>全部 0 单</b>）':'（'+_nSold+' 条出单，近4周合计 '+f0(_sumQ4)+' 件）')+'，'
+   H+='<div class="warnbox" style="margin-top:8px;line-height:1.9"><b>结论（按平台sku 分别拉取，已修正）</b>：'+HH.length+' 条互换链接 <b>W51 共 '+f0(totQ)+' 单</b>'+(totQ===0?'（<b>全部 0 单</b>）':'（'+_nSold+' 条出单，近4周合计 '+f0(_sumQ4)+' 件）')+'，'
     +'而且 '+_sellTxt+'。'
     +'同期<b>原链接各自还有 '+f0(totOav)+' 件可用 + '+f0(totOow)+' 件在途</b>（未与互换链接合并），说明货主要压在老链接上，互换链接的在途是后补的。'
     +'<br><b>所以两件事要一起看</b>：① 之前「压了 1,698 件卖不动」是<b>口径错误</b>——那是整个 SKU 合计，互换链接自己只有 '+f0(totOw)+' 件在途；'
     +'② 但问题依然存在：<b>这 '+f0(totOw)+' 件到货后如果不解决变体挂靠和流量，还是会继续躺着</b>。'
     +'<br><b>动作</b>：先查这 11 条有没有真的挂进原链接变体家族（子体才有流量），再查在途到货时间——<b>到货前把变体和广告弄好，别等货到了才发现卖不动</b>。'
-    +'<br><span style="color:#888">数据源：ERP 2026-12-23 快照（warehouseSku=平台sku 精确匹配）｜销量=BI 运营 W48~51 逐周｜库存含 US23 FBA 全部仓位</span></div>';
+    +'<br><span style="color:#888">数据源：ERP 2026-12-23 快照（warehouseSku=平台sku 精确匹配）｜销量=BI 运营 W48~W51 逐周｜库存含 US23 FBA 全部仓位</span></div>';
    A1.innerHTML=H;
  }
 
